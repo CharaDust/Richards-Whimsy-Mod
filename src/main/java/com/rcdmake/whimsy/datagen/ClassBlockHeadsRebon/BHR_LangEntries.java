@@ -57,7 +57,6 @@ import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Flatbread;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Flour;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_MineralSalt;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeIngot;
-import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_CopperIngot;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Linen;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinIngot;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_RawDodoMeat;
@@ -247,10 +246,9 @@ public final class BHR_LangEntries {
 		builder.add(BHR_WaterTinBucket.BHR_WATER_TIN_BUCKET, "锡水桶");
 		builder.add(BHR_Flour.BHR_FLOUR, "面粉");
 		builder.add(BHR_MineralSalt.BHR_MINERAL_SALT, "无机盐");
-		// —— 工作面线材料（2026-12）——
+		// —— 工作面线材料（2026-12）：铜直接沿用原版，不在此列 ——
 		builder.add(BHR_Linen.BHR_LINEN, "亚麻布");
 		builder.add(BHR_BronzeIngot.BHR_BRONZE_INGOT, "青铜锭");
-		builder.add(BHR_CopperIngot.BHR_COPPER_INGOT, "铜锭");
 		builder.add(BHR_TinIngot.BHR_TIN_INGOT, "锡锭");
 		builder.add(BHR_RawFish.BHR_RAW_FISH, "生鱼片");
 		builder.add(BHR_CookedFish.BHR_COOKED_FISH, "熟鱼片");
@@ -399,10 +397,9 @@ public final class BHR_LangEntries {
 		builder.add(BHR_WaterTinBucket.BHR_WATER_TIN_BUCKET, "Tin Bucket of Water");
 		builder.add(BHR_Flour.BHR_FLOUR, "Flour");
 		builder.add(BHR_MineralSalt.BHR_MINERAL_SALT, "Mineral Salt");
-		// —— 工作面线材料（Working Surface materials, 2026-12）——
+		// —— 工作面线材料（Working Surface materials, 2026-12）：铜沿用原版 ——
 		builder.add(BHR_Linen.BHR_LINEN, "Linen");
 		builder.add(BHR_BronzeIngot.BHR_BRONZE_INGOT, "Bronze Ingot");
-		builder.add(BHR_CopperIngot.BHR_COPPER_INGOT, "Copper Ingot");
 		builder.add(BHR_TinIngot.BHR_TIN_INGOT, "Tin Ingot");
 		builder.add(BHR_RawFish.BHR_RAW_FISH, "Raw Fish");
 		builder.add(BHR_CookedFish.BHR_COOKED_FISH, "Cooked Fish");

@@ -98,7 +98,6 @@ import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_PricklyPear;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TimeCrystal;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Worm;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeIngot;
-import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_CopperIngot;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Linen;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinIngot;
 import com.rcdmake.whimsy.item.ClassRandomThings.RDT_FireHormonePotion;
@@ -351,12 +350,11 @@ public class RichardsWhimsyMod implements ModInitializer {
 		BHR_WaterTinBucket.OnInit(); // 锡水桶（只能倒水，倒完变空锡桶）
 		BHR_Flour.OnInit();          // 面粉（煎饼原料）
 		BHR_MineralSalt.OnInit();    // 无机盐（煮水所得，煎饼原料）
-		// —— 工作面线材料（2026-12）：木工台配方要用的四件 ——
-		// 亚麻布 / 青铜锭有美术资源；铜锭 / 锡锭只有白板物品（贴图待补，模型暂借原版占位）。
-		// 这四件必须早于 BHR_FoolRecipes.OnInit()：配方按 id 查物品，晚了那一条会被跳过。
+		// —— 工作面线材料（2026-12）：木工台配方要用的三件 ——
+		// 三件都有自己的美术资源；铜直接沿用原版 `minecraft:copper_ingot`，不再自建物品。
+		// 必须早于 BHR_FoolRecipes.OnInit()：配方按 id 查物品，晚了那一条会被跳过。
 		BHR_Linen.OnInit();           // 亚麻布（Linen）
 		BHR_BronzeIngot.OnInit();     // 青铜锭
-		BHR_CopperIngot.OnInit();     // 铜锭
 		BHR_TinIngot.OnInit();        // 锡锭
 		// —— 食物 ——
 		BHR_RawFish.OnInit();         // 生鱼片（2 / 0.1，参考原版生鳕鱼）

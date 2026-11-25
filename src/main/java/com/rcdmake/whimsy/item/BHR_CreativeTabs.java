@@ -69,7 +69,6 @@ import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_PricklyPear;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TimeCrystal;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Worm;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeIngot;
-import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_CopperIngot;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Linen;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinIngot;
 import net.minecraft.world.item.ItemStack;
@@ -218,10 +217,9 @@ public final class BHR_CreativeTabs {
 					output.accept(BHR_Flour.BHR_FLOUR);                        // 面粉
 					output.accept(BHR_MineralSalt.BHR_MINERAL_SALT);           // 无机盐
 					// —— 材料（工作面线，2026-12）——
-					// 木工台配方用到的四件材料：亚麻布 / 青铜锭（美术已就位）、铜锭 / 锡锭（贴图待补，暂借原版）
+					// 三件自有材料都有美术资源；铜直接沿用原版 `minecraft:copper_ingot`，不再自建物品
 					output.accept(BHR_Linen.BHR_LINEN);                        // 亚麻布
 					output.accept(BHR_BronzeIngot.BHR_BRONZE_INGOT);           // 青铜锭
-					output.accept(BHR_CopperIngot.BHR_COPPER_INGOT);           // 铜锭
 					output.accept(BHR_TinIngot.BHR_TIN_INGOT);                 // 锡锭
 					// —— 开发期测试物品（wiki 有独立页，但内容不是玩法内容） ——
 					// 宝石祝福测试棒：右键给副手物品加一种祝福、潜行右键清空。

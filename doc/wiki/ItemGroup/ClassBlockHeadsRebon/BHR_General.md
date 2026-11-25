@@ -45,8 +45,8 @@
 - 生鱼片、熟鱼片、生渡渡鸟肉、熟渡渡鸟肉、煎饼（篝火线，2026-11）
 ### 材料
 - 锡箔、锡桶、锡水桶、面粉、无机盐（篝火线，2026-11）
-- 亚麻布、青铜锭、铜锭、锡锭（工作面线，2026-12，见 [工作面线材料](../../Items/ClassBlockHeadsRebon/BHR_工作面线材料.md)；
-  亚麻布 / 青铜锭有贴图，铜锭 / 锡锭暂时借用原版贴图占位）
+- 亚麻布、青铜锭、锡锭（工作面线，2026-12，见 [工作面线材料](../../Items/ClassBlockHeadsRebon/BHR_工作面线材料.md)；
+  铜直接沿用原版 `minecraft:copper_ingot`，不占本栏）
 ### 测试物品（非玩法内容）
 - 宝石祝福测试棒（见 [BHR_GemBlessTest](../Items/ClassBlockHeadsRebon/BHR_GemBlessTest.md)）
 
