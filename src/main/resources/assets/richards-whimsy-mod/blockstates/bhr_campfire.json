@@ -7,10 +7,172 @@
       "model": "richards-whimsy-mod:block/bhr_campfire_lit"
     },
     "level=2,lit=false": {
-      "model": "richards-whimsy-mod:block/bhr_campfire_unlit"
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
     },
     "level=2,lit=true": {
-      "model": "richards-whimsy-mod:block/bhr_campfire_lit"
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=3,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=3,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=4,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=4,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=5,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=5,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=6,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=6,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=7,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=7,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=8,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=8,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=9,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=9,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=10,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=10,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=11,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=11,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=12,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=12,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=13,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=13,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=14,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=14,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=15,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=15,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=16,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=16,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=17,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=17,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=18,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=18,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=19,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=19,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=20,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=20,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=21,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=21,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=22,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=22,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=23,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=23,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=24,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=24,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=25,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=25,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=26,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=26,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=27,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=27,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=28,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=28,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
+    },
+    "level=29,lit=false": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_unlit_2"
+    },
+    "level=29,lit=true": {
+      "model": "richards-whimsy-mod:block/bhr_campfire_lit_2"
     }
   }
 }

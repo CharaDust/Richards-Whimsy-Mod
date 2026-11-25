@@ -39,6 +39,7 @@ import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TreeSlabFruit;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TreeStairsFruit;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TreeTrapdoorFruit;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WorkBench;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ToolBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodworkBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ReinforcedPlatform;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodenBed;
@@ -59,6 +60,26 @@ import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_MineralSalt;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeIngot;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Linen;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinIngot;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintAxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintHoe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintPickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintShovel;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintSpear;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_SteelIngot;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinShovel;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzePickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeHoe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeSword;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_SteelPickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_CopperBow;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GoldenBow;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GoldenPickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GoldenShovel;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TitaniumIngot;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TitaniumPickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TitaniumSword;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Flax;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_CarbonFiber;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_RawDodoMeat;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_RawFish;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinBucket;
@@ -204,6 +225,9 @@ public final class BHR_LangEntries {
 		// —— 木工台（工作面之一，等级 1~3）——
 		LangEntrySupport.addBlockAndItem(builder, BHR_WoodworkBench.BHR_WOODWORK_BENCH, "木工台");
 		builder.add(BHR_WoodworkBench.SPEC.titleKey(), "木工台 - 等级 %s");
+		// —— 工具台（Tool Bench）——
+		LangEntrySupport.addBlockAndItem(builder, BHR_ToolBench.BHR_TOOL_BENCH, "工具台");
+		builder.add(BHR_ToolBench.SPEC.titleKey(), "工具台 - 等级 %s");
 		// —— 加固平台（木工台产物，整方块）——
 		LangEntrySupport.addBlockAndItem(builder, BHR_ReinforcedPlatform.BHR_REINFORCED_PLATFORM, "加固平台");
 		// —— 简易篝火（带燃料的制作台；标题自 2026-12 起也带等级）——
@@ -250,6 +274,34 @@ public final class BHR_LangEntries {
 		builder.add(BHR_Linen.BHR_LINEN, "亚麻布");
 		builder.add(BHR_BronzeIngot.BHR_BRONZE_INGOT, "青铜锭");
 		builder.add(BHR_TinIngot.BHR_TIN_INGOT, "锡锭");
+		builder.add(BHR_Flax.BHR_FLAX, "亚麻");
+		builder.add(BHR_CarbonFiber.BHR_CARBON_FIBER, "碳纤维");
+		// —— 燧石工具（2026-12）：五件，无剑 ——
+		builder.add(BHR_FlintAxe.BHR_FLINT_AXE, "燧石斧");
+		builder.add(BHR_FlintPickaxe.BHR_FLINT_PICKAXE, "燧石镐");
+		builder.add(BHR_FlintShovel.BHR_FLINT_SHOVEL, "燧石锹");
+		builder.add(BHR_FlintHoe.BHR_FLINT_HOE, "燧石锄");
+		builder.add(BHR_FlintSpear.BHR_FLINT_SPEAR, "燧石矛");
+		builder.add("tag.item.richards-whimsy-mod.flint_tool_materials", "燧石工具修复材料");
+		// —— 金属工具与钢锭（2026-12）——
+		builder.add(BHR_SteelIngot.BHR_STEEL_INGOT, "钢锭");
+		builder.add(BHR_TinShovel.BHR_TIN_SHOVEL, "锡锹");
+		builder.add(BHR_BronzePickaxe.BHR_BRONZE_PICKAXE, "青铜镐");
+		builder.add(BHR_BronzeHoe.BHR_BRONZE_HOE, "青铜锄");
+		builder.add(BHR_BronzeSword.BHR_BRONZE_SWORD, "青铜剑");
+		builder.add(BHR_SteelPickaxe.BHR_STEEL_PICKAXE, "钢镐");
+		builder.add("tag.item.richards-whimsy-mod.tin_tool_materials", "锡工具修复材料");
+		builder.add("tag.item.richards-whimsy-mod.bronze_tool_materials", "青铜工具修复材料");
+		builder.add("tag.item.richards-whimsy-mod.steel_tool_materials", "钢工具修复材料");
+		// —— 弓（2026-12）：注册名 golden，名称必须是「愚人金」（不是黄铁矿）——
+		builder.add(BHR_CopperBow.BHR_COPPER_BOW, "铜弓");
+		builder.add(BHR_GoldenBow.BHR_GOLDEN_BOW, "愚人金弓");
+		builder.add(BHR_GoldenPickaxe.BHR_GOLDEN_PICKAXE, "愚人金镐");
+		builder.add(BHR_GoldenShovel.BHR_GOLDEN_SHOVEL, "愚人金锹");
+		builder.add(BHR_TitaniumIngot.BHR_TITANIUM_INGOT, "钛锭");
+		builder.add(BHR_TitaniumPickaxe.BHR_TITANIUM_PICKAXE, "钛镐");
+		builder.add(BHR_TitaniumSword.BHR_TITANIUM_SWORD, "钛剑");
+		builder.add("tag.item.richards-whimsy-mod.titanium_tool_materials", "钛工具修复材料");
 		builder.add(BHR_RawFish.BHR_RAW_FISH, "生鱼片");
 		builder.add(BHR_CookedFish.BHR_COOKED_FISH, "熟鱼片");
 		builder.add(BHR_RawDodoMeat.BHR_RAW_DODO_MEAT, "生渡渡鸟肉");
@@ -352,6 +404,9 @@ public final class BHR_LangEntries {
 		// —— 木工台（Woodwork Bench）——
 		LangEntrySupport.addBlockAndItem(builder, BHR_WoodworkBench.BHR_WOODWORK_BENCH, "Woodwork Bench");
 		builder.add(BHR_WoodworkBench.SPEC.titleKey(), "Woodwork Bench - Level %s");
+		// —— Tool Bench ——
+		LangEntrySupport.addBlockAndItem(builder, BHR_ToolBench.BHR_TOOL_BENCH, "Tool Bench");
+		builder.add(BHR_ToolBench.SPEC.titleKey(), "Tool Bench - Level %s");
 		// —— 加固平台（Reinforced Platform）——
 		LangEntrySupport.addBlockAndItem(builder, BHR_ReinforcedPlatform.BHR_REINFORCED_PLATFORM, "Reinforced Platform");
 		// —— 简易篝火（Simple Campfire）——
@@ -401,6 +456,34 @@ public final class BHR_LangEntries {
 		builder.add(BHR_Linen.BHR_LINEN, "Linen");
 		builder.add(BHR_BronzeIngot.BHR_BRONZE_INGOT, "Bronze Ingot");
 		builder.add(BHR_TinIngot.BHR_TIN_INGOT, "Tin Ingot");
+		builder.add(BHR_Flax.BHR_FLAX, "Flax");
+		builder.add(BHR_CarbonFiber.BHR_CARBON_FIBER, "Carbon Fiber");
+		// —— Flint tools (2026-12): five pieces, no sword ——
+		builder.add(BHR_FlintAxe.BHR_FLINT_AXE, "Flint Axe");
+		builder.add(BHR_FlintPickaxe.BHR_FLINT_PICKAXE, "Flint Pickaxe");
+		builder.add(BHR_FlintShovel.BHR_FLINT_SHOVEL, "Flint Shovel");
+		builder.add(BHR_FlintHoe.BHR_FLINT_HOE, "Flint Hoe");
+		builder.add(BHR_FlintSpear.BHR_FLINT_SPEAR, "Flint Spear");
+		builder.add("tag.item.richards-whimsy-mod.flint_tool_materials", "Flint Tool Repair Material");
+		// —— Metal tools and steel ingot (2026-12) ——
+		builder.add(BHR_SteelIngot.BHR_STEEL_INGOT, "Steel Ingot");
+		builder.add(BHR_TinShovel.BHR_TIN_SHOVEL, "Tin Shovel");
+		builder.add(BHR_BronzePickaxe.BHR_BRONZE_PICKAXE, "Bronze Pickaxe");
+		builder.add(BHR_BronzeHoe.BHR_BRONZE_HOE, "Bronze Hoe");
+		builder.add(BHR_BronzeSword.BHR_BRONZE_SWORD, "Bronze Sword");
+		builder.add(BHR_SteelPickaxe.BHR_STEEL_PICKAXE, "Steel Pickaxe");
+		builder.add("tag.item.richards-whimsy-mod.tin_tool_materials", "Tin Tool Repair Material");
+		builder.add("tag.item.richards-whimsy-mod.bronze_tool_materials", "Bronze Tool Repair Material");
+		builder.add("tag.item.richards-whimsy-mod.steel_tool_materials", "Steel Tool Repair Material");
+		// —— Bows (2026-12): id uses "golden", but the name is Fool's Gold (an alloy, NOT pyrite) ——
+		builder.add(BHR_CopperBow.BHR_COPPER_BOW, "Copper Bow");
+		builder.add(BHR_GoldenBow.BHR_GOLDEN_BOW, "Fool's Gold Bow");
+		builder.add(BHR_GoldenPickaxe.BHR_GOLDEN_PICKAXE, "Fool's Gold Pickaxe");
+		builder.add(BHR_GoldenShovel.BHR_GOLDEN_SHOVEL, "Fool's Gold Shovel");
+		builder.add(BHR_TitaniumIngot.BHR_TITANIUM_INGOT, "Titanium Ingot");
+		builder.add(BHR_TitaniumPickaxe.BHR_TITANIUM_PICKAXE, "Titanium Pickaxe");
+		builder.add(BHR_TitaniumSword.BHR_TITANIUM_SWORD, "Titanium Sword");
+		builder.add("tag.item.richards-whimsy-mod.titanium_tool_materials", "Titanium Tool Repair Material");
 		builder.add(BHR_RawFish.BHR_RAW_FISH, "Raw Fish");
 		builder.add(BHR_CookedFish.BHR_COOKED_FISH, "Cooked Fish");
 		builder.add(BHR_RawDodoMeat.BHR_RAW_DODO_MEAT, "Raw Dodo Meat");

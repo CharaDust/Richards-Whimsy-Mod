@@ -27,6 +27,7 @@ import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_OreSoilClay;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_OreSoilFlint;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_OreSoilUnknown;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ReinforcedPlatform;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ToolBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodworkBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_Slate;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_SlateCobble;
@@ -71,6 +72,26 @@ import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Worm;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeIngot;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Linen;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinIngot;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintAxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintHoe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintPickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintShovel;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintSpear;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_SteelIngot;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinShovel;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzePickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeHoe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeSword;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_SteelPickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_CopperBow;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GoldenBow;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GoldenPickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GoldenShovel;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TitaniumIngot;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TitaniumPickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TitaniumSword;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Flax;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_CarbonFiber;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -179,6 +200,8 @@ public final class BHR_CreativeTabs {
 					output.accept(BHR_Campfire.BHR_CAMPFIRE_ITEM);             // 简易篝火
 					// 木工台（2026-12）：制作台的木工版（等级 1~3，目前只有 L1 配方）
 					output.accept(BHR_WoodworkBench.BHR_WOODWORK_BENCH_ITEM);  // 木工台
+					// 工具台（2026-12）：7 级工作面，图标按等级切换
+					output.accept(BHR_ToolBench.BHR_TOOL_BENCH_ITEM);          // 工具台
 					// 加固平台：木工台产物（木 + 铁），普通整方块
 					output.accept(BHR_ReinforcedPlatform.BHR_REINFORCED_PLATFORM); // 加固平台
 					// 喂食箱子：27 格容器，动物会自己走过来吃（紧挨两台机器，同属「BHR 的机器类方块」）
@@ -221,6 +244,37 @@ public final class BHR_CreativeTabs {
 					output.accept(BHR_Linen.BHR_LINEN);                        // 亚麻布
 					output.accept(BHR_BronzeIngot.BHR_BRONZE_INGOT);           // 青铜锭
 					output.accept(BHR_TinIngot.BHR_TIN_INGOT);                 // 锡锭
+					output.accept(BHR_SteelIngot.BHR_STEEL_INGOT);             // 钢锭
+					output.accept(BHR_Flax.BHR_FLAX);                          // 亚麻
+					output.accept(BHR_CarbonFiber.BHR_CARBON_FIBER);           // 碳纤维
+					output.accept(BHR_TitaniumIngot.BHR_TITANIUM_INGOT);       // 钛锭
+					// —— 燧石工具（2026-12）——
+					// 愚者模式里代替木制工具的入门五件：斧 / 镐 / 锹 / 锄 / 矛。
+					// 数值全同木制、修理用燧石；没有燧石剑（用户明确排除）。
+					output.accept(BHR_FlintAxe.BHR_FLINT_AXE);                 // 燧石斧
+					output.accept(BHR_FlintPickaxe.BHR_FLINT_PICKAXE);         // 燧石镐
+					output.accept(BHR_FlintShovel.BHR_FLINT_SHOVEL);           // 燧石锹
+					output.accept(BHR_FlintHoe.BHR_FLINT_HOE);                 // 燧石锄
+					output.accept(BHR_FlintSpear.BHR_FLINT_SPEAR);             // 燧石矛
+					// —— 金属工具（2026-12）——
+					// 数值照抄原版铜 / 铁档：锡锹（铜锹）、青铜镐（铜镐）、青铜锄（铜锄）、
+					// 青铜剑（铜剑）、钢镐（铁镐，耐久 ×2 = 500）。修理各用自家金属锭。
+					output.accept(BHR_TinShovel.BHR_TIN_SHOVEL);               // 锡锹
+					output.accept(BHR_BronzePickaxe.BHR_BRONZE_PICKAXE);       // 青铜镐
+					output.accept(BHR_BronzeHoe.BHR_BRONZE_HOE);               // 青铜锄
+					output.accept(BHR_BronzeSword.BHR_BRONZE_SWORD);           // 青铜剑
+					output.accept(BHR_SteelPickaxe.BHR_STEEL_PICKAXE);         // 钢镐
+					// —— 弓（2026-12）——
+					// 铜弓：2 秒拉满 / 满蓄 90 m/s，耐久 428，铜修；
+					// 愚人金弓：0.5 秒拉满 / 满蓄 45 m/s，耐久 255，金锭修。
+					output.accept(BHR_CopperBow.BHR_COPPER_BOW);              // 铜弓
+					output.accept(BHR_GoldenBow.BHR_GOLDEN_BOW);              // 愚人金弓
+					// —— 愚人金 / 钛工具（2026-12）——
+					// 愚人金：金的速度 + 铁的挖掘等级 + 200 耐久；钛：全照钻石。
+					output.accept(BHR_GoldenPickaxe.BHR_GOLDEN_PICKAXE);       // 愚人金镐
+					output.accept(BHR_GoldenShovel.BHR_GOLDEN_SHOVEL);         // 愚人金锹
+					output.accept(BHR_TitaniumPickaxe.BHR_TITANIUM_PICKAXE);   // 钛镐
+					output.accept(BHR_TitaniumSword.BHR_TITANIUM_SWORD);       // 钛剑
 					// —— 开发期测试物品（wiki 有独立页，但内容不是玩法内容） ——
 					// 宝石祝福测试棒：右键给副手物品加一种祝福、潜行右键清空。
 					// 排在最后，避免把测试用品混进宝石 / 食物的分组里。

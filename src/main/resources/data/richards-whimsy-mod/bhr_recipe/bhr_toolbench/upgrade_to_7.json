@@ -1,0 +1,13 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": false,
+  "level": 6,
+  "time": 120,
+  "ingredients": [
+    {
+      "item": "richards-whimsy-mod:bhr_titanium_ingot",
+      "count": 5
+    }
+  ],
+  "upgrade_to": 7
+}

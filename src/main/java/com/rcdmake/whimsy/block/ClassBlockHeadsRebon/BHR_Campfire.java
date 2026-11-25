@@ -108,14 +108,14 @@ public class BHR_Campfire extends WorkingSurfaceBlock implements WorkingSurfaceS
 	/** 懒构建的燃料表。 */
 	private static List<FuelOption> FUELS;
 
-	/** 属性：复制原版营火，改成「矮一点、不遮挡、有火就发光」。 */
+	/** 属性：复制原版营火，改成「矮一点、不遮挡、有火就发光、瞬间拆除、脚手架音效」。 */
 	public static BlockBehaviour.Properties campfireProperties() {
 		return BlockBehaviour.Properties.ofFullCopy(Blocks.CAMPFIRE)
 				.noOcclusion()
 				.randomTicks()
 				.lightLevel(state -> state.getValue(LIT) ? 15 : 0)
-				.strength(0.5F)
-				.sound(SoundType.WOOD);
+				.instabreak()
+				.sound(SoundType.SCAFFOLDING);
 	}
 
 	public BHR_Campfire(BlockBehaviour.Properties properties) {

@@ -1,0 +1,21 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": true,
+  "level": 6,
+  "time": 180,
+  "ingredients": [
+    {
+      "item": "richards-whimsy-mod:bhr_gem_diamond",
+      "count": 10
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_titanium_ingot",
+      "count": 5
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_carbon_fiber",
+      "count": 10
+    }
+  ],
+  "upgrade_to": 7
+}

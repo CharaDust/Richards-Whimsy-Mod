@@ -1,0 +1,13 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": false,
+  "level": 3,
+  "time": 80,
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 5
+    }
+  ],
+  "upgrade_to": 4
+}

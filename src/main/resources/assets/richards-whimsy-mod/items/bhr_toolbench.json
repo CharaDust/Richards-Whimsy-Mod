@@ -1,0 +1,62 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "richards-whimsy-mod:workbench_level",
+    "cases": [
+      {
+        "when": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:block/bhr_toolbench_1"
+        }
+      },
+      {
+        "when": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:block/bhr_toolbench_2"
+        }
+      },
+      {
+        "when": 3,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:block/bhr_toolbench_3"
+        }
+      },
+      {
+        "when": 4,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:block/bhr_toolbench_4"
+        }
+      },
+      {
+        "when": 5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:block/bhr_toolbench_5"
+        }
+      },
+      {
+        "when": 6,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:block/bhr_toolbench_6"
+        }
+      },
+      {
+        "when": 7,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:block/bhr_toolbench_7"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "richards-whimsy-mod:block/bhr_toolbench_1"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": true,
+  "level": 2,
+  "time": 60,
+  "ingredients": [
+    {
+      "tag": "minecraft:planks",
+      "count": 5
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 5
+    },
+    {
+      "item": "minecraft:string",
+      "count": 10
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_copper_bow",
+    "count": 1
+  }
+}

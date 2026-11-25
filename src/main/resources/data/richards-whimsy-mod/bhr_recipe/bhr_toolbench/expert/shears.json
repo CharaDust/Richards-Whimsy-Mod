@@ -1,0 +1,16 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": true,
+  "level": 5,
+  "time": 100,
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "minecraft:shears",
+    "count": 1
+  }
+}

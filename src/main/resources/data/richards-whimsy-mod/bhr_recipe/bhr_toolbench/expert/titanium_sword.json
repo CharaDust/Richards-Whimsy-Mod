@@ -1,0 +1,24 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": true,
+  "level": 7,
+  "time": 180,
+  "ingredients": [
+    {
+      "item": "richards-whimsy-mod:bhr_steel_ingot",
+      "count": 2
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_titanium_ingot",
+      "count": 6
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_carbon_fiber",
+      "count": 10
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_titanium_sword",
+    "count": 1
+  }
+}

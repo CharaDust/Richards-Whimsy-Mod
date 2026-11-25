@@ -1,0 +1,24 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": true,
+  "level": 6,
+  "time": 120,
+  "ingredients": [
+    {
+      "tag": "minecraft:planks",
+      "count": 2
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 4
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_golden_shovel",
+    "count": 1
+  }
+}

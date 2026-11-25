@@ -1,0 +1,21 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": true,
+  "level": 4,
+  "time": 180,
+  "ingredients": [
+    {
+      "item": "richards-whimsy-mod:bhr_gem_ruby",
+      "count": 1
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_steel_ingot",
+      "count": 5
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 5
+    }
+  ],
+  "upgrade_to": 5
+}

@@ -1,0 +1,24 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": true,
+  "level": 5,
+  "time": 100,
+  "ingredients": [
+    {
+      "tag": "minecraft:planks",
+      "count": 2
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_steel_ingot",
+      "count": 10
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_steel_pickaxe",
+    "count": 1
+  }
+}

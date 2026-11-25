@@ -4,6 +4,7 @@ import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_BeachSand;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_Campfire;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_Compost;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_FeederChest;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ToolBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodworkBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ReinforcedPlatform;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_GemAmethyst;
@@ -100,6 +101,26 @@ import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Worm;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeIngot;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Linen;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinIngot;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintAxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintHoe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintPickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintShovel;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_FlintSpear;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_SteelIngot;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinShovel;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzePickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeHoe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeSword;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_SteelPickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_CopperBow;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GoldenBow;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GoldenPickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GoldenShovel;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TitaniumIngot;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TitaniumPickaxe;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TitaniumSword;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Flax;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_CarbonFiber;
 import com.rcdmake.whimsy.item.ClassRandomThings.RDT_FireHormonePotion;
 import com.rcdmake.whimsy.item.ClassRandomThings.RDT_PoisonHormonePotion;
 import com.rcdmake.whimsy.item.ClassWhimsyIdea.potion.WI_PlaguePotion;
@@ -108,6 +129,7 @@ import com.rcdmake.whimsy.item.WhimsyPotionRegistration;
 import com.rcdmake.whimsy.misc.ClassBlockHeadsRebon.BHR_Energy;
 import com.rcdmake.whimsy.misc.ClassBlockHeadsRebon.BHR_Environment;
 import com.rcdmake.whimsy.misc.ClassBlockHeadsRebon.BHR_FoodSync;
+import com.rcdmake.whimsy.misc.ClassBlockHeadsRebon.BHR_FoolCraftingTable;
 import com.rcdmake.whimsy.misc.ClassBlockHeadsRebon.BHR_FoolHealth;
 import com.rcdmake.whimsy.misc.ClassBlockHeadsRebon.BHR_Happiness;
 import com.rcdmake.whimsy.misc.ClassBlockHeadsRebon.BHR_Sleep;
@@ -266,6 +288,10 @@ public class RichardsWhimsyMod implements ModInitializer {
 		// 加固平台（2026-12 新增）：木工台的产物，普通整方块（木 + 铁）。
 		BHR_ReinforcedPlatform.OnInit();
 
+		// 工具台（2026-12 新增）：7 级工作面，配方走 data/richards-whimsy-mod/bhr_recipe/bhr_toolbench/。
+		// 用法与其他工作面一致（等级 → 界面 / 掉落 / 图标）；内部注册方块 → 方块物品 → 实体类型 → 菜单。
+		BHR_ToolBench.OnInit();
+
 		// 喂食箱子（2026-11 新增）：27 格容器，按熔炉规则面朝玩家放置。
 		// 它内部按「注册方块 → 方块物品 → 方块实体类型 → 实体加载事件」的顺序做，所以这里只要一条。
 		// ⚠️ 那条 ENTITY_LOAD 事件必须早于任何动物被加载 —— 放在方块区里也满足
@@ -356,6 +382,47 @@ public class RichardsWhimsyMod implements ModInitializer {
 		BHR_Linen.OnInit();           // 亚麻布（Linen）
 		BHR_BronzeIngot.OnInit();     // 青铜锭
 		BHR_TinIngot.OnInit();        // 锡锭
+		// 钢锭（2026-12）：钢制工具的原料；**必须早于 BHR_SteelPickaxe** ——
+		// 钢镐的修复标签引用钢锭，注册那一刻就要能解析到它。
+		BHR_SteelIngot.OnInit();      // 钢锭
+		// —— 工具台线材料（2026-12）——
+		// 亚麻：工具台专家模式的燧石工具要用；碳纤维：专家 L7 升级与钛工具要用。
+		// 两者都必须早于 BHR_FoolRecipes.OnInit()（配方按 id 查物品）。
+		BHR_Flax.OnInit();            // 亚麻
+		BHR_CarbonFiber.OnInit();     // 碳纤维
+		// 钛锭（2026-12）：钛制工具的原料；同样必须早于钛镐 / 钛剑。
+		BHR_TitaniumIngot.OnInit();   // 钛锭
+		// —— 燧石工具（2026-12）：愚者模式里代替木制工具的入门工具 ——
+		// 数值逐项照抄木制（材质 BHR_FlintToolMaterial.FLINT），修理用燧石；
+		// 五件是斧 / 镐 / 锹 / 锄 / 矛，**没有燧石剑**（用户明确排除）。
+		// 顺序 = 创造栏里的显示顺序，放在「材料」之后、「食物」之前。
+		BHR_FlintAxe.OnInit();        // 燧石斧
+		BHR_FlintPickaxe.OnInit();    // 燧石镐
+		BHR_FlintShovel.OnInit();     // 燧石锹
+		BHR_FlintHoe.OnInit();        // 燧石锄
+		BHR_FlintSpear.OnInit();      // 燧石矛
+		// —— 金属工具（2026-12）：数值照抄原版铜 / 铁档，修理用自家金属锭 ——
+		// 锡锹照抄铜锹；青铜镐 / 锄 / 剑照抄铜镐 / 铜锄 / 铜剑；
+		// 钢镐照抄铁镐，但耐久 500（铁档 250 的两倍）。
+		// 全部晚于各自的锭（锡锭 / 青铜锭 / 钢锭）注册，理由同钢锭那一条注释。
+		BHR_TinShovel.OnInit();       // 锡锹
+		BHR_BronzePickaxe.OnInit();   // 青铜镐
+		BHR_BronzeHoe.OnInit();       // 青铜锄
+		BHR_BronzeSword.OnInit();     // 青铜剑
+		BHR_SteelPickaxe.OnInit();    // 钢镐
+		// —— 弓（2026-12）：拉弓时长与满蓄初速度都参数化，见 BHR_BowItem ——
+		// 铜弓：2 秒拉满 / 90 m/s；愚人金弓：0.5 秒拉满 / 45 m/s。
+		// 原版弓的基准是 1 秒 / 60 m/s（20 tick、3.0 格每 tick）。
+		BHR_CopperBow.OnInit();       // 铜弓
+		BHR_GoldenBow.OnInit();       // 愚人金弓（注册名用 golden，名称见语言文件）
+		// —— 愚人金 / 钛工具（2026-12）——
+		// 愚人金：速度与附魔照抄金、挖掘等级照抄铁、耐久 200；
+		// 钛：全部照抄钻石（耐久 1561 / 速度 8.0 / +3 / 附魔 10）。
+		// 钛工具必须晚于 BHR_TitaniumIngot（修复标签引用钛锭）。
+		BHR_GoldenPickaxe.OnInit();   // 愚人金镐
+		BHR_GoldenShovel.OnInit();    // 愚人金锹
+		BHR_TitaniumPickaxe.OnInit(); // 钛镐
+		BHR_TitaniumSword.OnInit();   // 钛剑
 		// —— 食物 ——
 		BHR_RawFish.OnInit();         // 生鱼片（2 / 0.1，参考原版生鳕鱼）
 		BHR_CookedFish.OnInit();      // 熟鱼片（5 / 0.6，参考原版熟鳕鱼）
@@ -389,6 +456,10 @@ public class RichardsWhimsyMod implements ModInitializer {
 		// （饮用 / 喷溅 / 滞留）。这两族不参与激素互斥。
 		WI_PlaguePotion.OnInit();
 		WI_RadiationPotion.OnInit();
+
+		// --- 愚者模式：原版工作台封锁（只有背包的界面） ---
+		// 服务端拦截右键、换成 FoolCraftingMenu；客户端在 RichardsWhimsyModClient 里注册对应 Screen。
+		BHR_FoolCraftingTable.OnInit();
 
 		// --- 创造模式物品栏 ---
 		// 必须最后：它直接引用上面注册好的方块与物品的静态字段，此刻那些字段才非 null；

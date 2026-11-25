@@ -79,6 +79,8 @@ public class BHR_WorkBench extends WorkingSurfaceBlock {
 	public static void OnInit() {
 		// 组件必须先注册：物品在被创建时就可能读它（掉落 / 放置 / 创造栏）
 		BHR_WorkBenchLevel.OnInit();
+		// 升级消耗记录（所有工作面共用）
+		com.rcdmake.whimsy.component.ClassBlockHeadsRebon.BHR_SurfaceUpgradeCost.OnInit();
 
 		BHR_WORK_BENCH = new BHR_WorkBench(workBenchProperties().setId(ModRegister.blockKey(REGISTRY_NAME)));
 		ModRegister.registerBlock(REGISTRY_NAME, BHR_WORK_BENCH);

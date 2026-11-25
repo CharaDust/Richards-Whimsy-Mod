@@ -103,12 +103,6 @@ public final class ItemModelGenerator {
 			Map.entry("bhr_gem_ruby", "item/bhr_gem_ruby"),
 			Map.entry("bhr_gem_diamond", "item/bhr_gem_diamond"),
 			Map.entry("rdt_spectre_sapling", "item/rdt_spectre_sapling"),
-			// 简易篝火：方块是「点燃/未点燃」两套模型（block/bhr_campfire_lit / _unlit），
-			// **没有** block/bhr_campfire.json 这个通用模型；物品图标是手写的
-			// models/item/bhr_campfire.json（item/generated + layer0 = 一张平铺的篝火图）。
-			// 不进例外表的话，默认规则会给方块物品写 block/bhr_campfire → 物品栏里是缺失模型（紫黑）。
-			// 2026-11 补：此前是手工把生成结果改回 item/ 的，一跑 datagen 就被覆盖，故写进表里。
-			Map.entry("bhr_campfire", "item/bhr_campfire"),
 			// —— 果木木料家族（2026-11）：四处「默认规则给错模型」的地方，全部照原版 oak_* 的 items/*.json 抄 ——
 			// 门：物品栏里是**一张 2D 平面图**（原版 items/oak_door.json → minecraft:item/oak_door），
 			// 不是门方块的三维模型；贴图是手绘的 textures/item/bhr/fruit_door.png。
@@ -121,6 +115,51 @@ public final class ItemModelGenerator {
 			// 活板门：原版 items/oak_trapdoor.json 指向 block/oak_trapdoor_bottom（三套朝向模型之一），
 			// 也没有 block/bhr_fruit_trapdoor.json。
 			Map.entry("bhr_fruit_trapdoor", "block/bhr_fruit_trapdoor_bottom"));
+
+	/**
+	 * <b>长矛的双模型表</b>：物品 id → GUI 模型路径（本模组命名空间内）。
+	 *
+	 * <h2>为什么长矛不能走「一个模型」的默认路</h2>
+	 * <p>26.2 的长矛在<b>手持</b>与<b>物品栏 / 掉落物</b>下要用两张不同的图，
+	 * 原版 {@code items/wooden_spear.json} 的写法是
+	 * {@code minecraft:select} + {@code property: "minecraft:display_context"}：
+	 * <ul>
+	 *   <li>{@code gui / ground / fixed / on_shelf} → {@code item/<id>}（物品栏那张平图）；</li>
+	 *   <li>其余（手持）→ {@code item/<id>_in_hand}（手绘的长杆图）；</li>
+	 * </ul>
+	 * 另外 {@code swap_animation_scale: 1.95} 是长矛换手时的动画缩放，原版两只矛都写 1.95。
+	 *
+	 * <p>{@code items/<id>.json} 是本生成器独占的产出，所以这条规则必须写在这里，
+	 * 手写进去的版本下一次 datagen 就被抹掉（同 {@link #ITEM_TINT_PREFIXES}）。
+	 */
+	private static final Map<String, String> SPEAR_DISPLAY_CONTEXT_ITEMS = Map.of(
+			// 燧石矛（2026-12）：GUI 平图 + 手持长杆图
+			"bhr_flint_spear", "item/bhr_flint_spear");
+
+	/**
+	 * <b>弓的拉弓帧表</b>：物品 id → 拉满所需 tick 数。
+	 *
+	 * <h2>为什么弓不能走「一个模型」的默认路</h2>
+	 * <p>26.2 的弓是<b>数据驱动</b>的三帧动画（原版 {@code items/bow.json} 已逐字读过）：
+	 * <pre>{@code
+	 * { "model": { "type": "minecraft:condition", "property": "minecraft:using_item",
+	 *              "on_false": 指向 item/<id>,
+	 *              "on_true": { "type": "minecraft:range_dispatch",
+	 *                           "property": "minecraft:use_duration", "scale": 0.05,
+	 *                           "entries": [ {0.65 → _pulling_1}, {0.9 → _pulling_2} ],
+	 *                           "fallback": 指向 item/<id>_pulling_0 } } }
+	 * }</pre>
+	 * {@code scale} 是「每 tick 涨多少」，原版 0.05 = 1/20 → 20 tick 拉满。
+	 * 本模组的弓拉满时长不同（铜弓 40 tick、愚人金弓 10 tick），
+	 * 所以这里按 {@code 1 / drawTicks} 生成，让三帧切换的时机与实际蓄力一致。
+	 *
+	 * <p>{@code items/<id>.json} 是本生成器独占的产出，规则只能写在这里（同 {@link #ITEM_TINT_PREFIXES}）。
+	 */
+	private static final Map<String, Integer> BOW_DRAW_TICKS = Map.of(
+			// 铜弓：2 秒拉满（40 tick，scale 0.025）
+			"bhr_copper_bow", 40,
+			// 愚人金弓：0.5 秒拉满（10 tick，scale 0.1）
+			"bhr_golden_bow", 10);
 
 	/**
 	 * <b>复合模型</b>表：物品 id → 若干「模型 + z 平移」的拼装件，
@@ -176,7 +215,11 @@ public final class ItemModelGenerator {
 	 */
 	private static final Map<String, ComponentSelectSpec> COMPONENT_SELECT_ITEMS = Map.of(
 			// 制作台：29 个等级各一个 case，模型就是方块的那 29 份 block/bhr_workbench_N
-			"bhr_workbench", new ComponentSelectSpec("workbench_level", "block/bhr_workbench_", 1, 29));
+			"bhr_workbench", new ComponentSelectSpec("workbench_level", "block/bhr_workbench_", 1, 29),
+			// 工具台：7 个等级，模型是 block/bhr_toolbench_1 ~ _7（每个等级独立侧面 + 顶底贴图）
+			"bhr_toolbench", new ComponentSelectSpec("workbench_level", "block/bhr_toolbench_", 1, 7),
+			// 简易篝火：2 个等级，物品图标是手绘平图 item/bhr_campfire_1 / _2
+			"bhr_campfire", new ComponentSelectSpec("workbench_level", "item/bhr_campfire_", 1, 2));
 
 	/**
 	 * 「按组件值选模型」的规格。
@@ -281,6 +324,26 @@ public final class ItemModelGenerator {
 			ComponentSelectSpec selectSpec = COMPONENT_SELECT_ITEMS.get(itemId.getPath());
 			if (selectSpec != null) {
 				if (writeComponentSelectModel(modRoot, namespace, itemId.getPath(), selectSpec)) {
+					written++;
+				}
+				continue;
+			}
+
+			// 「长矛双模型」的物品先走自己的路（见 SPEAR_DISPLAY_CONTEXT_ITEMS）：
+			// 它们的 items/<id>.json 是 display_context 的 select，不是单个模型引用。
+			String spearModel = SPEAR_DISPLAY_CONTEXT_ITEMS.get(itemId.getPath());
+			if (spearModel != null) {
+				if (writeSpearModel(modRoot, namespace, itemId.getPath(), spearModel)) {
+					written++;
+				}
+				continue;
+			}
+
+			// 「弓的三帧动画」先走自己的路（见 BOW_DRAW_TICKS）：
+			// 它们的 items/<id>.json 是 condition + range_dispatch，不是单个模型引用。
+			Integer bowDrawTicks = BOW_DRAW_TICKS.get(itemId.getPath());
+			if (bowDrawTicks != null) {
+				if (writeBowModel(modRoot, namespace, itemId.getPath(), bowDrawTicks)) {
 					written++;
 				}
 				continue;
@@ -532,6 +595,106 @@ public final class ItemModelGenerator {
 
 		JsonObject root = new JsonObject();
 		root.add("model", composite);
+
+		Path target = modRoot.resolve("assets").resolve(namespace).resolve("items").resolve(itemPath + ".json");
+		return writeIfChanged(target, GSON.toJson(root).getBytes(StandardCharsets.UTF_8));
+	}
+
+	/**
+	 * 写「弓的三帧动画」的物品模型定义（{@code condition} + {@code range_dispatch}）。
+	 *
+	 * <p>结构照抄原版 {@code items/bow.json}，只把 {@code use_duration} 的 {@code scale}
+	 * 换成 {@code 1 / drawTicks}：
+	 * <pre>{@code
+	 * { "model": { "type": "minecraft:condition", "property": "minecraft:using_item",
+	 *              "on_false": 指向 item/<id>,
+	 *              "on_true": { "type": "minecraft:range_dispatch",
+	 *                           "property": "minecraft:use_duration", "scale": 1/drawTicks,
+	 *                           "entries": [ {0.65 → _pulling_1}, {0.9 → _pulling_2} ],
+	 *                           "fallback": 指向 item/<id>_pulling_0 } } }
+	 * }</pre>
+	 *
+	 * @param drawTicks 拉满所需 tick 数（原版弓 20）
+	 * @return 是否真的写了（内容没变不写，保持时间戳稳定）
+	 */
+	private static boolean writeBowModel(Path modRoot, String namespace, String itemPath, int drawTicks)
+			throws IOException {
+		String base = namespace + ":item/" + itemPath;
+
+		JsonObject pulling1 = new JsonObject();
+		pulling1.addProperty("threshold", 0.65F);
+		pulling1.add("model", plainModel(base + "_pulling_1"));
+
+		JsonObject pulling2 = new JsonObject();
+		pulling2.addProperty("threshold", 0.9F);
+		pulling2.add("model", plainModel(base + "_pulling_2"));
+
+		JsonArray entries = new JsonArray();
+		entries.add(pulling1);
+		entries.add(pulling2);
+
+		JsonObject rangeDispatch = new JsonObject();
+		rangeDispatch.addProperty("type", "minecraft:range_dispatch");
+		rangeDispatch.addProperty("property", "minecraft:use_duration");
+		// 原版弓 0.05 = 1/20；这里按各自的拉满时长算，保证「拉满」的那一刻正好到 1.0
+		rangeDispatch.addProperty("scale", 1.0F / drawTicks);
+		rangeDispatch.add("entries", entries);
+		rangeDispatch.add("fallback", plainModel(base + "_pulling_0"));
+
+		JsonObject condition = new JsonObject();
+		condition.addProperty("type", "minecraft:condition");
+		condition.addProperty("property", "minecraft:using_item");
+		condition.add("on_false", plainModel(base));
+		condition.add("on_true", rangeDispatch);
+
+		JsonObject root = new JsonObject();
+		root.add("model", condition);
+
+		Path target = modRoot.resolve("assets").resolve(namespace).resolve("items").resolve(itemPath + ".json");
+		return writeIfChanged(target, GSON.toJson(root).getBytes(StandardCharsets.UTF_8));
+	}
+
+	/**
+	 * 写「长矛双模型」的物品模型定义（{@code select} + {@code property: "minecraft:display_context"}）。
+	 *
+	 * <p>结构逐字照抄原版 {@code items/wooden_spear.json}：
+	 * <pre>{@code
+	 * { "model": { "type": "minecraft:select",
+	 *              "property": "minecraft:display_context",
+	 *              "cases": [ { "when": ["gui","ground","fixed","on_shelf"],
+	 *                          "model": {"type":"minecraft:model","model":"<ns>:item/<id>"} } ],
+	 *              "fallback": {"type":"minecraft:model","model":"<ns>:item/<id>_in_hand"} },
+	 *   "swap_animation_scale": 1.95 }
+	 * }</pre>
+	 *
+	 * @param guiModelPath GUI / 掉落物用的模型路径（如 {@code item/bhr_flint_spear}）
+	 * @return 是否真的写了（内容没变不写，保持时间戳稳定）
+	 */
+	private static boolean writeSpearModel(Path modRoot, String namespace, String itemPath, String guiModelPath)
+			throws IOException {
+		JsonArray when = new JsonArray();
+		when.add("gui");
+		when.add("ground");
+		when.add("fixed");
+		when.add("on_shelf");
+
+		JsonObject oneCase = new JsonObject();
+		oneCase.add("model", plainModel(namespace + ":" + guiModelPath));
+		oneCase.add("when", when);
+
+		JsonArray cases = new JsonArray();
+		cases.add(oneCase);
+
+		JsonObject select = new JsonObject();
+		select.addProperty("type", "minecraft:select");
+		select.addProperty("property", "minecraft:display_context");
+		select.add("cases", cases);
+		// 兜底 = 手持那张（head / thirdperson / firstperson 都落在这里，原版也是这么写的）
+		select.add("fallback", plainModel(namespace + ":" + guiModelPath + "_in_hand"));
+
+		JsonObject root = new JsonObject();
+		root.add("model", select);
+		root.addProperty("swap_animation_scale", 1.95F);
 
 		Path target = modRoot.resolve("assets").resolve(namespace).resolve("items").resolve(itemPath + ".json");
 		return writeIfChanged(target, GSON.toJson(root).getBytes(StandardCharsets.UTF_8));

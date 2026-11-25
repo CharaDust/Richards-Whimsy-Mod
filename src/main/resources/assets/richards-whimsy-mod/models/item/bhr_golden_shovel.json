@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "richards-whimsy-mod:item/bhr/golden_shovel"
+  }
+}

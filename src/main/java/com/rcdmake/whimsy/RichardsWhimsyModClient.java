@@ -74,11 +74,17 @@ public class RichardsWhimsyModClient implements ClientModInitializer {
 		for (com.rcdmake.whimsy.surface.WorkingSurfaceSpec surfaceSpec : new com.rcdmake.whimsy.surface.WorkingSurfaceSpec[]{
 				com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WorkBench.SPEC,
 				com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodworkBench.SPEC,
+				com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ToolBench.SPEC,
 				com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_Campfire.SPEC}) {
 			net.minecraft.client.gui.screens.MenuScreens.register(
 					com.rcdmake.whimsy.surface.WorkingSurfaceMenu.typeFor(surfaceSpec.id()),
 					com.rcdmake.whimsy.client.surface.WorkingSurfaceScreen::new);
 		}
+
+		// 愚者模式：原版工作台换成「只有背包」的界面
+		net.minecraft.client.gui.screens.MenuScreens.register(
+				com.rcdmake.whimsy.surface.FoolCraftingMenu.type(),
+				com.rcdmake.whimsy.client.surface.FoolCraftingScreen::new);
 
 		// 原版配方投影（服务端 → 客户端）：收到就注入配方表，界面下次打开即可看到。
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(

@@ -9,12 +9,8 @@
       "count": 1
     },
     {
-      "any": [
-        "minecraft:cobblestone",
-        "minecraft:blackstone",
-        "richards-whimsy-mod:bhr_slate"
-      ],
-      "count": 5
+      "count": 5,
+      "tag": "minecraft:stone_crafting_materials"
     }
   ],
   "result": {

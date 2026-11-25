@@ -126,9 +126,50 @@ public abstract class WorkingSurfaceBlock extends Block implements EntityBlock {
 		return drops;
 	}
 
-	/** 创造模式中键取到的是同等级的那一件。 */
+	/**
+	 * 玩家挖掉：掉一件带当前等级的方块物品；如果这块是<b>升级来的</b>，
+	 * 再把最近一次升级实际消耗的材料原样吐出来（记录在方块实体里）。
+	 *
+	 * <p>刻意<b>不调用</b> {@code super}（它会走 {@link #getDrops} 再掉一件，重复）；
+	 * 物品本身<b>不带</b>升级记录 —— 只有创造模式 Ctrl + 中键复制的那一份才带，
+	 * 避免「挖掉 → 放下 → 再挖」无限复制材料。
+	 */
+	@Override
+	public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
+			@org.jspecify.annotations.Nullable BlockEntity blockEntity, ItemStack destroyedWith) {		player.awardStat(net.minecraft.stats.Stats.BLOCK_MINED.get(this));
+		player.causeFoodExhaustion(0.005F);
+		if (level.isClientSide()) {
+			return;
+		}
+		List<ItemStack> cost = blockEntity instanceof WorkingSurfaceEntity entity
+				? entity.lastUpgradeCost()
+				: List.of();
+		Block.popResource(level, pos, this.createStack(state.getValue(LEVEL)));
+		for (ItemStack stack : cost) {
+			Block.popResource(level, pos, stack.copy());
+		}
+	}
+
+	/**
+	 * 放置：把物品上的「升级消耗」组件写回方块实体（Ctrl + 中键复制的那一份才有）。
+	 */
+	@Override
+	public void setPlacedBy(Level level, BlockPos pos, BlockState state,
+			net.minecraft.world.entity.@org.jspecify.annotations.Nullable LivingEntity placer, ItemStack stack) {
+		super.setPlacedBy(level, pos, state, placer, stack);
+		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof WorkingSurfaceEntity entity) {
+			entity.setLastUpgradeCost(com.rcdmake.whimsy.component.ClassBlockHeadsRebon.BHR_SurfaceUpgradeCost.get(stack));
+		}
+	}
+
+	/** 创造模式中键取到的是同等级的那一件；Ctrl + 中键（{@code includeData}）额外带上升级消耗。 */
 	@Override
 	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
-		return this.createStack(state.getValue(LEVEL));
+		ItemStack stack = this.createStack(state.getValue(LEVEL));
+		if (includeData && level.getBlockEntity(pos) instanceof WorkingSurfaceEntity entity) {
+			com.rcdmake.whimsy.component.ClassBlockHeadsRebon.BHR_SurfaceUpgradeCost.set(
+					stack, entity.lastUpgradeCost());
+		}
+		return stack;
 	}
 }

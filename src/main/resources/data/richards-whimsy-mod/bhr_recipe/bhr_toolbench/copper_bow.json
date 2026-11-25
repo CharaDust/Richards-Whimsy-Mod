@@ -1,0 +1,24 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": false,
+  "level": 2,
+  "time": 60,
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 5
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 5
+    },
+    {
+      "item": "minecraft:string",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_copper_bow",
+    "count": 1
+  }
+}

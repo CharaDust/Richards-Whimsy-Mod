@@ -202,3 +202,18 @@ new Fuel(List.of(11 种原版木板…), 5, ItemTags.PLANKS)
 - **等级闸门**：燃料台原先就有，现由内核统一提供（制作台也一并获得）。
 - 燃料档位类型从 `BHR_Campfire.Fuel` 提到公共包 `FuelOption`，行为不变（含 `#minecraft:planks` 标签兜底）。
 - ⚠️ 上文凡是描述「逐 tick 累加 / ticker / `progress++`」的句子，均已按本节作废。
+
+## 2026-12 变更：二级贴图 / 脚手架音效 / 瞬间拆除
+
+- **二级贴图**：新增 `campfire_empty_2.png` / `campfire_full_2.png`（方块）与
+  `campfire_2.png`（物品）。方块模型 `bhr_campfire_{unlit,lit}_2.json` 只把
+  **井字形**（4 个轴向平面）换成 `_2` 贴图，**X 形**（2 个 45° 平面）仍用 1 级贴图
+  （模型里两个纹理变量：`#grid` / `#cross`）。
+- **动画**：两张 `_2` 方块贴图和 1 级一样是 16×128（8 帧竖向排布），必须配套
+  `.mcmeta`（`frametime: 1`）才是动画；已补 `campfire_empty_2.png.mcmeta` /
+  `campfire_full_2.png.mcmeta`。物品图 `campfire_2.png` 是 16×16 静态图，不需要 mcmeta。
+- **物品图标随等级**：`items/bhr_campfire.json` 由 datagen 生成为
+  `select` + `workbench_level`：L1 → `item/bhr_campfire_1`，L2 → `item/bhr_campfire_2`。
+- **方块状态**：level=1 → 旧模型，level=2（以及 3~29 的越界回退）→ 二级模型。
+- **音效**：改用 `SoundType.SCAFFOLDING`（脚手架）。
+- **拆除**：改为 `instabreak()`（与其它工作面一致）。

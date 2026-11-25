@@ -1,0 +1,17 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": true,
+  "level": 3,
+  "time": 180,
+  "ingredients": [
+    {
+      "item": "richards-whimsy-mod:bhr_gem_emerald",
+      "count": 1
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 5
+    }
+  ],
+  "upgrade_to": 4
+}

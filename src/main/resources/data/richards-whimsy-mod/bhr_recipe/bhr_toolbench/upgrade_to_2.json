@@ -1,0 +1,13 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": false,
+  "level": 1,
+  "time": 80,
+  "ingredients": [
+    {
+      "tag": "minecraft:stone_crafting_materials",
+      "count": 5
+    }
+  ],
+  "upgrade_to": 2
+}

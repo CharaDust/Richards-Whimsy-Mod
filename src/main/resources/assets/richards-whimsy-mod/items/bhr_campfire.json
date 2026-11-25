@@ -1,6 +1,27 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "richards-whimsy-mod:item/bhr_campfire"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "richards-whimsy-mod:workbench_level",
+    "cases": [
+      {
+        "when": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:item/bhr_campfire_1"
+        }
+      },
+      {
+        "when": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:item/bhr_campfire_2"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "richards-whimsy-mod:item/bhr_campfire_1"
+    }
   }
 }

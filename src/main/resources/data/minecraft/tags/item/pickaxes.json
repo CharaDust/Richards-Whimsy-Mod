@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "richards-whimsy-mod:bhr_flint_pickaxe",
+    "richards-whimsy-mod:bhr_bronze_pickaxe",
+    "richards-whimsy-mod:bhr_steel_pickaxe",
+    "richards-whimsy-mod:bhr_golden_pickaxe",
+    "richards-whimsy-mod:bhr_titanium_pickaxe"
+  ]
+}

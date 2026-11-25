@@ -123,6 +123,14 @@ public class WorkingSurfaceEntity extends BlockEntity implements Container, Cont
 	/** 已投入但还没被某一份消耗掉的原料。 */
 	private final List<ItemStack> pending = new ArrayList<>();
 
+	/**
+	 * 最近一次<b>升级</b>实际消耗掉的材料（打破方块时一起掉落）。
+	 *
+	 * <p>只有「在世界上被升级过」的方块才有这份记录；直接放置 / 创造模式中键复制来的方块为空。
+	 * 记录随方块实体存档；Ctrl + 中键复制时由方块类写进物品组件，再放置时读回来。
+	 */
+	private final List<ItemStack> lastUpgradeCost = new ArrayList<>();
+
 	/** 累计暂停 tick（虚拟时间 = 真实时间 − 累计暂停）。 */
 	private long pausedTicks;
 	/** 暂停起点（0 = 没暂停）。 */
@@ -684,6 +692,13 @@ public class WorkingSurfaceEntity extends BlockEntity implements Container, Cont
 		}
 
 		if (recipe.isUpgrade()) {
+			// 升级前先把这一次的原料真正吃掉，并记下「吃了什么」——
+			// 打破方块时按这份记录把材料还给玩家（见 WorkingSurfaceBlock#playerDestroy）。
+			List<ItemStack> consumed = this.consumeUpgradeMaterials(recipe);
+			this.lastUpgradeCost.clear();
+			this.lastUpgradeCost.addAll(consumed);
+			this.setChanged();
+
 			int max = this.spec().levelMax();
 			int target = Math.min(recipe.upgradeTo().orElse(this.getWorkBenchLevel()), max);
 			level.setBlockAndUpdate(this.worldPosition,
@@ -758,6 +773,58 @@ public class WorkingSurfaceEntity extends BlockEntity implements Container, Cont
 				need -= amount;
 				if (stack.isEmpty()) {
 					iterator.remove();
+				}
+			}
+		}
+		this.setChanged();
+	}
+
+	/**
+	 * 升级专用：扣掉一份原料，同时把<b>实际扣掉的物品</b>原样记下来。
+	 *
+	 * <p>与 {@link #consumeOneBatch} 的区别只在于返回值 —— 升级要按「这一次真正消耗了什么」
+	 * 在打破时归还材料（族 / any 配方里具体是哪一种，也会被如实记录）。
+	 *
+	 * @return 已扣掉的物品（数量写在每个 stack 上），调用方负责保存
+	 */
+	private List<ItemStack> consumeUpgradeMaterials(BHR_FoolRecipe recipe) {
+		List<ItemStack> consumed = new ArrayList<>();
+		for (BHR_FoolIngredient ingredient : recipe.ingredients()) {
+			int need = ingredient.count();
+			for (java.util.Iterator<ItemStack> iterator = this.pending.iterator(); iterator.hasNext() && need > 0; ) {
+				ItemStack stack = iterator.next();
+				if (!ingredient.accepts(stack)) {
+					continue;
+				}
+				int amount = Math.min(need, stack.getCount());
+				consumed.add(stack.copyWithCount(amount));
+				stack.shrink(amount);
+				need -= amount;
+				if (stack.isEmpty()) {
+					iterator.remove();
+				}
+			}
+		}
+		this.setChanged();
+		return List.copyOf(consumed);
+	}
+
+	/** 最近一次升级消耗的材料（空表 = 没升级过 / 不是升级来的方块）。 */
+	public List<ItemStack> lastUpgradeCost() {
+		List<ItemStack> copy = new ArrayList<>(this.lastUpgradeCost.size());
+		for (ItemStack stack : this.lastUpgradeCost) {
+			copy.add(stack.copy());
+		}
+		return List.copyOf(copy);
+	}
+
+	/** 放置时写入升级记录（Ctrl + 中键复制来的物品带组件）。 */
+	public void setLastUpgradeCost(List<ItemStack> cost) {
+		this.lastUpgradeCost.clear();
+		if (cost != null) {
+			for (ItemStack stack : cost) {
+				if (stack != null && !stack.isEmpty()) {
+					this.lastUpgradeCost.add(stack.copy());
 				}
 			}
 		}
@@ -911,6 +978,10 @@ public class WorkingSurfaceEntity extends BlockEntity implements Container, Cont
 		for (ItemStack stack : this.pending) {
 			pendingList.add(stack);
 		}
+		var upgradeList = output.list("upgrade_cost", ItemStack.CODEC);
+		for (ItemStack stack : this.lastUpgradeCost) {
+			upgradeList.add(stack);
+		}
 	}
 
 	@Override
@@ -928,6 +999,8 @@ public class WorkingSurfaceEntity extends BlockEntity implements Container, Cont
 		this.fuelStored = Math.max(0, input.getIntOr("fuel_stored", 0));
 		this.pending.clear();
 		input.listOrEmpty("pending", ItemStack.CODEC).forEach(this.pending::add);
+		this.lastUpgradeCost.clear();
+		input.listOrEmpty("upgrade_cost", ItemStack.CODEC).forEach(this.lastUpgradeCost::add);
 		int[] savedPreferred = input.getIntArray("preferred").orElse(new int[DATA_PREF_COUNT]);
 		for (int i = 0; i < Math.min(savedPreferred.length, this.preferred.length); i++) {
 			this.preferred[i] = savedPreferred[i];

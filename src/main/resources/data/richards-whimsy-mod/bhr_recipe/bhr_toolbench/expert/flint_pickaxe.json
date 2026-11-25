@@ -1,0 +1,24 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": true,
+  "level": 1,
+  "time": 40,
+  "ingredients": [
+    {
+      "tag": "minecraft:planks",
+      "count": 2
+    },
+    {
+      "item": "minecraft:flint",
+      "count": 10
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_flax",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_flint_pickaxe",
+    "count": 1
+  }
+}

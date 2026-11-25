@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "richards-whimsy-mod:item/bhr/copper_bow_pulling_0"
+  }
+}

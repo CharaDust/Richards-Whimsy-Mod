@@ -1,0 +1,20 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": false,
+  "level": 7,
+  "time": 180,
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 1
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_titanium_ingot",
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_titanium_sword",
+    "count": 1
+  }
+}

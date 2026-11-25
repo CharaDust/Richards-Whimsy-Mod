@@ -5,12 +5,8 @@
   "time": 180,
   "ingredients": [
     {
-      "any": [
-        "minecraft:cobblestone",
-        "minecraft:blackstone",
-        "richards-whimsy-mod:bhr_slate"
-      ],
-      "count": 1
+      "count": 1,
+      "tag": "minecraft:stone_crafting_materials"
     }
   ],
   "upgrade_to": 11

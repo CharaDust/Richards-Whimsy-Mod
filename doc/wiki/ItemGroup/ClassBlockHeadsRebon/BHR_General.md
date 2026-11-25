@@ -32,6 +32,7 @@
 - 制作台（2026-10；2026-12 并入工作面内核）
 - 简易篝火（2026-11；2026-12 并入工作面内核，标题开始显示等级）
 - 木工台（2026-12 新增，见 [BHR_WoodworkBench](../../Blocks/ClassBlockHeadsRebon/BHR_WoodworkBench.md)）
+- 工具台（2026-12 新增，7 级，见 [BHR_ToolBench](../../Blocks/ClassBlockHeadsRebon/BHR_ToolBench.md)）
 - 加固平台（2026-12 新增，见 [BHR_ReinforcedPlatform](../../Blocks/ClassBlockHeadsRebon/BHR_ReinforcedPlatform.md)）
 - 喂食箱子（见 [BHR_FeederChest](../../Blocks/ClassBlockHeadsRebon/BHR_FeederChest.md)）
 ### 宝石
@@ -47,6 +48,20 @@
 - 锡箔、锡桶、锡水桶、面粉、无机盐（篝火线，2026-11）
 - 亚麻布、青铜锭、锡锭（工作面线，2026-12，见 [工作面线材料](../../Items/ClassBlockHeadsRebon/BHR_工作面线材料.md)；
   铜直接沿用原版 `minecraft:copper_ingot`，不占本栏）
+- 钢锭（2026-12，钢制工具的原料；冶炼来源待做）
+- 钛锭（2026-12，钛制工具的原料；冶炼来源待做）
+- 亚麻（2026-12，工具台专家配方原料；贴图 `flax.png`）
+- 碳纤维（2026-12，工具台专家 L7 升级与钛工具原料；贴图 `carbon_fiber.png`）
+### 工具（2026-12）
+- 燧石斧、燧石镐、燧石锹、燧石锄、燧石矛（无燧石剑）
+- 数值照抄木制工具、修理用燧石；愚者模式里代替木制工具，详见
+  [燧石工具](../../Items/ClassBlockHeadsRebon/BHR_FlintTools.md)
+- 锡锹（铜锹）、青铜镐 / 锄 / 剑（铜镐 / 铜锄 / 铜剑）、钢镐（铁镐，耐久 ×2）——
+  修理各用自家金属锭，详见 [金属工具](../../Items/ClassBlockHeadsRebon/BHR_MetalTools.md)
+- 愚人金镐 / 锹（金的速度与附魔 + 铁的挖掘等级 + 200 耐久，金锭修）、
+  钛镐 / 剑（全照钻石，钛锭修）—— 同见 [金属工具](../../Items/ClassBlockHeadsRebon/BHR_MetalTools.md)
+- 铜弓（2 秒拉满 / 90 m/s）、愚人金弓（0.5 秒拉满 / 45 m/s）——
+  详见 [弓](../../Items/ClassBlockHeadsRebon/BHR_Bows.md)
 ### 测试物品（非玩法内容）
 - 宝石祝福测试棒（见 [BHR_GemBlessTest](../Items/ClassBlockHeadsRebon/BHR_GemBlessTest.md)）
 
@@ -72,6 +87,23 @@
   - 食物：生鱼片、熟鱼片、生渡渡鸟肉、熟渡渡鸟肉、煎饼
   - 材料：锡箔、锡桶、锡水桶、面粉、无机盐
   - 明细见 [BHR_Campfire](../Blocks/ClassBlockHeadsRebon/BHR_Campfire.md#配方) 与 [篝火线物品页](../Items/ClassBlockHeadsRebon/BHR_CampfireLine.md)
+- ✅ 2026 第六批（2026-12，工具线）：**燧石工具 5 件**落地（斧 / 镐 / 锹 / 锄 / 矛，**无剑**）——
+  见 [BHR_FlintTools](../Items/ClassBlockHeadsRebon/BHR_FlintTools.md)。数值照抄木制工具、修复用燧石；
+  配方按「获取方式」阶段统一处理，本轮不做
+- ✅ 2026 第七批（2026-12，金属线）：**6 件**落地 —— 锡锹、青铜镐、青铜锄、青铜剑、钢镐、钢锭，
+  见 [BHR_MetalTools](../Items/ClassBlockHeadsRebon/BHR_MetalTools.md)。数值照抄原版铜 / 铁档
+  （钢镐耐久 ×2 = 500），修理各用自家金属锭；配方同样留到「获取方式」阶段
+- ✅ 2026 第八批（2026-12，弓线）：**2 件**落地 —— 铜弓（2 秒拉满 / 90 m/s，耐久 428，铜修）、
+  愚人金弓（0.5 秒拉满 / 45 m/s，耐久 255，金锭修），见 [BHR_Bows](../Items/ClassBlockHeadsRebon/BHR_Bows.md)。
+  注册名 `bhr_golden_bow`，游戏内名称必须是「愚人金弓 / Fool's Gold Bow」（愚人金是合金，不是黄铁矿）
+- ✅ 2026 第九批（2026-12，愚人金 / 钛线）：**5 件**落地 —— 愚人金镐、愚人金锹、钛锭、钛镐、钛剑，
+  见 [金属工具](../Items/ClassBlockHeadsRebon/BHR_MetalTools.md)。同批把愚人金弓改成
+  「拉弓不减速但不可疾跑」，附魔能力提到 **21**（力量 V 门槛 +1），见
+  [BHR_Bows](../Items/ClassBlockHeadsRebon/BHR_Bows.md)
+- ✅ 2026 第十批（2026-12，工具台线）：**工具台**（7 级工作面）+ **亚麻** + **碳纤维**落地。
+  普通 30 条 / 专家 30 条配方（含升级），并同步改了制作台的 Stone 口径
+  （`upgrade_1_to_11` 与石斧 / 石镐 / 石锹）。详见
+  [BHR_ToolBench](../Blocks/ClassBlockHeadsRebon/BHR_ToolBench.md)
 - **图标暂用堆肥块**（wiki 要的「方块愚者徽标」是一件尚未重制的物品，原 `BHR_OtherItems` 已标 `#deprecated`）
 
 ## 待补资源（食物组）

@@ -1,0 +1,20 @@
+{
+  "workbench": "bhr_toolbench",
+  "expert": false,
+  "level": 1,
+  "time": 40,
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 1
+    },
+    {
+      "item": "minecraft:flint",
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_flint_axe",
+    "count": 1
+  }
+}

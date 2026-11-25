@@ -51,7 +51,9 @@
 		"client.ClassBlockHeadsRebon.BHR_ScreenAccess",
 		"client.ClassBlockHeadsRebon.BHR_SleepCameraMouseMixin",
 		"client.ClassBlockHeadsRebon.BHR_SleepCameraHandMixin",
-		"client.ClassBlockHeadsRebon.BHR_MusicManagerMixin"
+		"client.ClassBlockHeadsRebon.BHR_MusicManagerMixin",
+		"client.ClassBlockHeadsRebon.BHR_BowAnimationMixin",
+		"client.ClassBlockHeadsRebon.BHR_BowFovMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
