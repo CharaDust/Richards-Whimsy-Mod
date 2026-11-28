@@ -1,0 +1,148 @@
+{
+  "variants": {
+    "half=lower,tier=1,temporary=false,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_bottom_1"
+    },
+    "half=lower,tier=1,temporary=true,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_bottom_1"
+    },
+    "half=lower,tier=2,temporary=false,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_bottom_2"
+    },
+    "half=lower,tier=2,temporary=true,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_bottom_2"
+    },
+    "half=lower,tier=3,temporary=false,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_bottom_3"
+    },
+    "half=lower,tier=3,temporary=true,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_bottom_3"
+    },
+    "half=lower,tier=4,temporary=false,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_bottom_4"
+    },
+    "half=lower,tier=4,temporary=true,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_bottom_4"
+    },
+    "half=lower,tier=5,temporary=false,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_bottom_5"
+    },
+    "half=lower,tier=5,temporary=true,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_bottom_5"
+    },
+    "half=lower,tier=6,temporary=false,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_bottom_6"
+    },
+    "half=lower,tier=6,temporary=true,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_bottom_6"
+    },
+    "half=lower,tier=1,temporary=false,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_bottom"
+    },
+    "half=lower,tier=1,temporary=true,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_bottom"
+    },
+    "half=lower,tier=2,temporary=false,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_bottom"
+    },
+    "half=lower,tier=2,temporary=true,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_bottom"
+    },
+    "half=lower,tier=3,temporary=false,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_bottom"
+    },
+    "half=lower,tier=3,temporary=true,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_bottom"
+    },
+    "half=lower,tier=4,temporary=false,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_bottom"
+    },
+    "half=lower,tier=4,temporary=true,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_bottom"
+    },
+    "half=lower,tier=5,temporary=false,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_bottom"
+    },
+    "half=lower,tier=5,temporary=true,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_bottom"
+    },
+    "half=lower,tier=6,temporary=false,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_bottom"
+    },
+    "half=lower,tier=6,temporary=true,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_bottom"
+    },
+    "half=upper,tier=1,temporary=false,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_top_1"
+    },
+    "half=upper,tier=1,temporary=true,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_top_1"
+    },
+    "half=upper,tier=2,temporary=false,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_top_2"
+    },
+    "half=upper,tier=2,temporary=true,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_top_2"
+    },
+    "half=upper,tier=3,temporary=false,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_top_3"
+    },
+    "half=upper,tier=3,temporary=true,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_top_3"
+    },
+    "half=upper,tier=4,temporary=false,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_top_4"
+    },
+    "half=upper,tier=4,temporary=true,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_top_4"
+    },
+    "half=upper,tier=5,temporary=false,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_top_5"
+    },
+    "half=upper,tier=5,temporary=true,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_top_5"
+    },
+    "half=upper,tier=6,temporary=false,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_top_6"
+    },
+    "half=upper,tier=6,temporary=true,trade=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_top_6"
+    },
+    "half=upper,tier=1,temporary=false,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_top"
+    },
+    "half=upper,tier=1,temporary=true,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_top"
+    },
+    "half=upper,tier=2,temporary=false,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_top"
+    },
+    "half=upper,tier=2,temporary=true,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_top"
+    },
+    "half=upper,tier=3,temporary=false,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_top"
+    },
+    "half=upper,tier=3,temporary=true,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_top"
+    },
+    "half=upper,tier=4,temporary=false,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_top"
+    },
+    "half=upper,tier=4,temporary=true,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_top"
+    },
+    "half=upper,tier=5,temporary=false,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_top"
+    },
+    "half=upper,tier=5,temporary=true,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_top"
+    },
+    "half=upper,tier=6,temporary=false,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_top"
+    },
+    "half=upper,tier=6,temporary=true,trade=true": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_top"
+    }
+  }
+}

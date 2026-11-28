@@ -1,0 +1,28 @@
+{
+  "workbench": "bhr_portal_base",
+  "expert": false,
+  "level": 6,
+  "time": 10,
+  "ingredients": [
+    {
+      "item": "minecraft:chest",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gold_block",
+      "count": 1
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_portal_base",
+      "count": 1
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_time_crystal",
+      "count": 100
+    }
+  ],
+  "result": {
+    "item": "minecraft:ender_chest",
+    "count": 1
+  }
+}

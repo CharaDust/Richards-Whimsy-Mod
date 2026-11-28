@@ -97,6 +97,21 @@ public abstract class WorkingSurfaceBlock extends Block implements EntityBlock {
 		return new WorkingSurfaceEntity(pos, state);
 	}
 
+	/**
+	 * 等级变化钩子 —— 升级结算把 {@code level} 写进方块状态之后调用。
+	 *
+	 * <p>为什么需要它：等级是<b>方块状态</b>，方块自己看得见，但「跟着等级一起变的东西」
+	 * （传送门底座上方那两片门）看不到这个状态，只能由本回调显式通知。
+	 * 默认空实现：制作台 / 木工台 / 工具台 / 篝火都没有跟随物，不需要覆写。
+	 *
+	 * @param level    所在世界
+	 * @param pos      本方块的位置
+	 * @param oldLevel 改之前的等级
+	 * @param newLevel 改之后的等级
+	 */
+	public void onLevelChanged(Level level, BlockPos pos, int oldLevel, int newLevel) {
+	}
+
 	/** 右键打开界面：菜单类型按 spec.id 取，标题带当前等级。 */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,

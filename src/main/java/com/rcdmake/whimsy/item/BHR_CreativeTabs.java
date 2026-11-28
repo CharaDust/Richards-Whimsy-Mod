@@ -27,6 +27,8 @@ import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_OreSoilClay;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_OreSoilFlint;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_OreSoilUnknown;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ReinforcedPlatform;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_PortalBase;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TradePortalBase;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ToolBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodworkBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_Slate;
@@ -44,6 +46,7 @@ import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TreeStairsFruit;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TreeTrapdoorFruit;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WorkBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodenBed;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_GoldenBed;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BlockHeadsIcon;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Cherry;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Coconut;
@@ -60,7 +63,8 @@ import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinBucket;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinFoil;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_WaterTinBucket;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Ember;
-import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GemBlessTest;
+import com.rcdmake.whimsy.component.ClassBlockHeadsRebon.BHR_GemBlessing;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GemBlessingCrystal;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Lime;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Mango;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_MapleSeed;
@@ -68,6 +72,8 @@ import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Orange;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_PineCone;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_PricklyPear;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TimeCrystal;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Fur;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Coin;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Worm;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeIngot;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Linen;
@@ -189,6 +195,7 @@ public final class BHR_CreativeTabs {
 					output.accept(BHR_TreeSignFruit.BHR_FRUIT_SIGN_ITEM);      // 果木告示牌
 					// 木床（2026-11）：与床同形的双格方块，愚者模式下是「WOODEN」档（见 BHR_BedTier）
 					output.accept(BHR_WoodenBed.BHR_WOODEN_BED);               // 木床
+					output.accept(BHR_GoldenBed.BHR_GOLDEN_BED);               // 金床（最高档）
 					output.accept(BHR_TreeLeavesPine.BHR_PINE_LEAVES);         // 松木树叶
 					output.accept(BHR_PineCone.BHR_PINE_CONE);                 // 松果（物品）
 					// —— 其他方块 ——
@@ -202,6 +209,11 @@ public final class BHR_CreativeTabs {
 					output.accept(BHR_WoodworkBench.BHR_WOODWORK_BENCH_ITEM);  // 木工台
 					// 工具台（2026-12）：7 级工作面，图标按等级切换
 					output.accept(BHR_ToolBench.BHR_TOOL_BENCH_ITEM);          // 工具台
+					// 传送门底座（2026-12）：3 格高传送门的基座（6 级工作面）。
+					// 物品栏只放「初始」级那一件 —— 高等级靠合成/升级后再挖下来，与制作台同理。
+					output.accept(BHR_PortalBase.BHR_PORTAL_BASE_ITEM);         // 传送门底座（初始）
+					// 交易传送门（2026-12）：3 格高、6 级，但**不是工作面** —— 有自己的放置/破坏逻辑
+					output.accept(BHR_TradePortalBase.BHR_TRADE_PORTAL_BASE_ITEM); // 交易传送门
 					// 加固平台：木工台产物（木 + 铁），普通整方块
 					output.accept(BHR_ReinforcedPlatform.BHR_REINFORCED_PLATFORM); // 加固平台
 					// 喂食箱子：27 格容器，动物会自己走过来吃（紧挨两台机器，同属「BHR 的机器类方块」）
@@ -212,6 +224,12 @@ public final class BHR_CreativeTabs {
 					output.accept(BHR_GemEmerald.BHR_GEM_EMERALD);             // 祖母绿
 					output.accept(BHR_GemRuby.BHR_GEM_RUBY);                   // 红刚玉
 					output.accept(BHR_GemDiamond.BHR_GEM_DIAMOND);             // 宝石钻石
+					// —— 宝石祝福晶体（2026-12）：五颗，在铁砧里给装备附加对应祝福 ——
+					output.accept(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.AMETHYST));  // 紫锂辉祝福晶体
+					output.accept(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.SAPPHIRE));  // 蓝宝石祝福晶体
+					output.accept(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.EMERALD));   // 祖母绿祝福晶体
+					output.accept(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.RUBY));      // 红刚玉祝福晶体
+					output.accept(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.DIAMOND));   // 宝石钻石祝福晶体
 					// —— 食物 ——
 					// 前 6 件按 wiki 物品栏页「包含物品 → 食物」的原顺序；
 					// 其后 4 件（渡渡苹果、枫实、梨果仙人掌、愚人蠕虫）是本批新增的其余档位，
@@ -275,14 +293,15 @@ public final class BHR_CreativeTabs {
 					output.accept(BHR_GoldenShovel.BHR_GOLDEN_SHOVEL);         // 愚人金锹
 					output.accept(BHR_TitaniumPickaxe.BHR_TITANIUM_PICKAXE);   // 钛镐
 					output.accept(BHR_TitaniumSword.BHR_TITANIUM_SWORD);       // 钛剑
-					// —— 开发期测试物品（wiki 有独立页，但内容不是玩法内容） ——
-					// 宝石祝福测试棒：右键给副手物品加一种祝福、潜行右键清空。
-					// 排在最后，避免把测试用品混进宝石 / 食物的分组里。
-					output.accept(BHR_GemBlessTest.BHR_GEM_BLESS_TEST);        // 宝石祝福测试棒
 					// —— 制作台相关的消耗品 ——
 					// 余烬：烈焰弹式的一次性点火消耗品（发射器里直接投出，不发射射弹）
 					output.accept(BHR_Ember.BHR_EMBER);                        // 余烬
-					output.accept(BHR_TimeCrystal.BHR_TIME_CRYSTAL);           // 时间水晶（堆叠 99）
+					output.accept(BHR_TimeCrystal.BHR_TIME_CRYSTAL);           // 时间水晶（堆叠 999）
+					// 传送门底座的配方材料（2026-12）：皮毛 + 三枚硬币（堆叠 100，百进一兑换）
+					output.accept(BHR_Fur.BHR_FUR);                            // 皮毛
+					output.accept(BHR_Coin.BHR_COPPER_COIN);                   // 铜币
+					output.accept(BHR_Coin.BHR_GOLD_COIN);                     // 金币
+					output.accept(BHR_Coin.BHR_PLATINUM_COIN);                 // 铂币
 					// —— 徽标：同时是本标签页的图标（放在最后，不打断玩法内容的顺序） ——
 					output.accept(BHR_BlockHeadsIcon.BHR_BLOCKHEADS_ICON);     // 方块愚者徽标
 				});

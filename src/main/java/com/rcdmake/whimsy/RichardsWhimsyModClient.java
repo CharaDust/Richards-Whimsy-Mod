@@ -75,7 +75,10 @@ public class RichardsWhimsyModClient implements ClientModInitializer {
 				com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WorkBench.SPEC,
 				com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodworkBench.SPEC,
 				com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ToolBench.SPEC,
-				com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_Campfire.SPEC}) {
+				com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_Campfire.SPEC,
+				// 传送门底座（2026-12）：菜单类型已在服务端注册，界面本体是下一轮的事。
+				// 这里必须同步登记，否则将来一开菜单就是「没有界面」的崩溃。
+				com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_PortalBase.SPEC}) {
 			net.minecraft.client.gui.screens.MenuScreens.register(
 					com.rcdmake.whimsy.surface.WorkingSurfaceMenu.typeFor(surfaceSpec.id()),
 					com.rcdmake.whimsy.client.surface.WorkingSurfaceScreen::new);

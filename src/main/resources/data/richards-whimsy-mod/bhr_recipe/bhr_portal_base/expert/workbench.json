@@ -1,0 +1,27 @@
+{
+  "workbench": "bhr_portal_base",
+  "expert": true,
+  "level": 1,
+  "time": 10,
+  "ingredients": [
+    {
+      "any": [
+        "minecraft:dirt",
+        "richards-whimsy-mod:bhr_soil"
+      ],
+      "count": 1
+    },
+    {
+      "item": "minecraft:clay_ball",
+      "count": 5
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 10
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_workbench",
+    "count": 1
+  }
+}

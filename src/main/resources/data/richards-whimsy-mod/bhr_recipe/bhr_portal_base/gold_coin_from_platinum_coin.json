@@ -1,0 +1,16 @@
+{
+  "workbench": "bhr_portal_base",
+  "expert": false,
+  "level": 1,
+  "time": 1,
+  "ingredients": [
+    {
+      "item": "richards-whimsy-mod:bhr_platinum_coin",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_gold_coin",
+    "count": 99
+  }
+}

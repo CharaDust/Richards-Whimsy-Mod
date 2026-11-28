@@ -1,0 +1,24 @@
+{
+  "workbench": "bhr_portal_base",
+  "expert": false,
+  "level": 6,
+  "time": 10,
+  "ingredients": [
+    {
+      "item": "minecraft:gold_block",
+      "count": 1
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_fur",
+      "count": 5
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_time_crystal",
+      "count": 100
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_golden_bed",
+    "count": 1
+  }
+}

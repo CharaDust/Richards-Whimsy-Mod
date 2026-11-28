@@ -696,8 +696,14 @@ public class WorkingSurfaceEntity extends BlockEntity implements Container, Cont
 
 			int max = this.spec().levelMax();
 			int target = Math.min(recipe.upgradeTo().orElse(this.getWorkBenchLevel()), max);
-			level.setBlockAndUpdate(this.worldPosition,
-					this.getBlockState().setValue(WorkingSurfaceBlock.LEVEL, target));
+			// 先抓住旧状态：setBlockAndUpdate 之后 this.getBlockState() 已经是新等级了
+			BlockState oldState = this.getBlockState();
+			level.setBlockAndUpdate(this.worldPosition, oldState.setValue(WorkingSurfaceBlock.LEVEL, target));
+			// 通知方块「我升级了」—— 传送门底座用它把上方两片门的等级刷上去（见 BHR_PortalBase）
+			if (oldState.getBlock() instanceof WorkingSurfaceBlock surface) {
+				surface.onLevelChanged(level, this.worldPosition,
+						oldState.getValue(WorkingSurfaceBlock.LEVEL), target);
+			}
 			this.selected = -1;
 			this.selectedId = null;
 			java.util.Arrays.fill(this.preferred, 0);

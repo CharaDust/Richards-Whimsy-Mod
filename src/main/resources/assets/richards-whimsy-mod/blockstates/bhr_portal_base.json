@@ -1,0 +1,178 @@
+{
+  "variants": {
+    "level=1,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_1"
+    },
+    "level=1,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_1"
+    },
+    "level=2,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_2"
+    },
+    "level=2,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_2"
+    },
+    "level=3,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_3"
+    },
+    "level=3,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_3"
+    },
+    "level=4,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_4"
+    },
+    "level=4,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_4"
+    },
+    "level=5,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_5"
+    },
+    "level=5,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_5"
+    },
+    "level=6,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=6,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=7,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=7,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=8,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=8,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=9,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=9,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=10,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=10,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=11,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=11,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=12,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=12,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=13,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=13,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=14,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=14,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=15,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=15,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=16,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=16,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=17,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=17,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=18,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=18,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=19,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=19,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=20,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=20,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=21,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=21,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=22,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=22,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=23,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=23,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=24,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=24,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=25,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=25,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=26,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=26,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=27,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=27,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=28,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=28,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    },
+    "level=29,origin=false": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_player_6"
+    },
+    "level=29,origin=true": {
+      "model": "richards-whimsy-mod:block/bhr_portal_base_world_6"
+    }
+  }
+}

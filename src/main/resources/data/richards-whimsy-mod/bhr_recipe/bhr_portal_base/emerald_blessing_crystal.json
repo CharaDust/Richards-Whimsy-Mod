@@ -1,0 +1,20 @@
+{
+  "workbench": "bhr_portal_base",
+  "expert": false,
+  "level": 4,
+  "time": 10,
+  "ingredients": [
+    {
+      "item": "richards-whimsy-mod:bhr_gem_emerald",
+      "count": 5
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_time_crystal",
+      "count": 60
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_gem_emerald_blessing_crystal",
+    "count": 1
+  }
+}

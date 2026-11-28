@@ -1,0 +1,17 @@
+{
+  "workbench": "bhr_portal_base",
+  "expert": true,
+  "level": 2,
+  "time": 10,
+  "ingredients": [
+    {
+      "item": "richards-whimsy-mod:bhr_gem_sapphire",
+      "count": 10
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_time_crystal",
+      "count": 40
+    }
+  ],
+  "upgrade_to": 3
+}

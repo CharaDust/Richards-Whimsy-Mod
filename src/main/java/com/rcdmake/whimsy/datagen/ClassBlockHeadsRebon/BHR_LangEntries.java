@@ -39,10 +39,14 @@ import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TreeSlabFruit;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TreeStairsFruit;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TreeTrapdoorFruit;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WorkBench;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_Portal;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_PortalBase;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TradePortalBase;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ToolBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodworkBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ReinforcedPlatform;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodenBed;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_GoldenBed;
 import com.rcdmake.whimsy.component.ClassBlockHeadsRebon.BHR_GemBlessing;
 import com.rcdmake.whimsy.datagen.LangEntrySupport;
 import com.rcdmake.whimsy.item.BHR_CreativeTabs;
@@ -85,7 +89,7 @@ import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_RawFish;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinBucket;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TinFoil;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_WaterTinBucket;
-import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GemBlessTest;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GemBlessingCrystal;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Lime;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Mango;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_MapleSeed;
@@ -93,6 +97,8 @@ import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Orange;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_PineCone;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_PricklyPear;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TimeCrystal;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Fur;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Coin;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Worm;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 
@@ -204,6 +210,8 @@ public final class BHR_LangEntries {
 		builder.add(BHR_TreeSignFruit.BHR_FRUIT_WALL_SIGN, "果木墙牌");
 		// 木床（2026-11）：与床同形，差别只在愚者模式的睡觉档位（见 BHR_WoodenBed 类注释 / wiki 页）
 		LangEntrySupport.addBlockAndItem(builder, BHR_WoodenBed.BHR_WOODEN_BED, "木床");
+		// 金床（2026-12）：同一套床，最高档（GOLD）—— 5 秒补满、睡满奖励 20000（一条满黄条）
+		LangEntrySupport.addBlockAndItem(builder, BHR_GoldenBed.BHR_GOLDEN_BED, "金床");
 		LangEntrySupport.addBlockAndItem(builder, BHR_TreeLeavesPine.BHR_PINE_LEAVES, "松木树叶");
 		// —— 物品：松果（普通物品，只有 item.… 一条键）——
 		builder.add(BHR_PineCone.BHR_PINE_CONE, "松果");
@@ -228,6 +236,22 @@ public final class BHR_LangEntries {
 		// —— 工具台（Tool Bench）——
 		LangEntrySupport.addBlockAndItem(builder, BHR_ToolBench.BHR_TOOL_BENCH, "工具台");
 		builder.add(BHR_ToolBench.SPEC.titleKey(), "工具台 - 等级 %s");
+		// —— 传送门（2026-12）：6 级工作面，3 格高（底座 1 格 + 门 2 格）——
+		// 物品与方块同名「传送门底座」：等级不进名字，等级由物品组件的 tooltip 行与界面标题体现。
+		LangEntrySupport.addBlockAndItem(builder, BHR_PortalBase.BHR_PORTAL_BASE, "传送门底座");
+		builder.add(BHR_PortalBase.SPEC.titleKey(), "传送门底座 - 等级 %s");
+		// 门本体没有物品形态，只有方块名（F3 / 调试信息里会看到）
+		builder.add(BHR_Portal.BHR_PORTAL, "传送门");
+		// —— 交易传送门（2026-12）：3 格高、6 级，**不是工作面**（没有合成界面）——
+		LangEntrySupport.addBlockAndItem(builder, BHR_TradePortalBase.BHR_TRADE_PORTAL_BASE, "交易传送门");
+		// 六个档位的名字 —— 本轮不显示在物品 / 标题里，
+		// 留给后续的传送界面（选择目标传送门时按等级名列出）
+		builder.add("bhr.portal.tier.1", "初始");
+		builder.add("bhr.portal.tier.2", "紫锂辉");
+		builder.add("bhr.portal.tier.3", "蓝宝石");
+		builder.add("bhr.portal.tier.4", "祖母绿");
+		builder.add("bhr.portal.tier.5", "红刚玉");
+		builder.add("bhr.portal.tier.6", "宝石钻石");
 		// —— 加固平台（木工台产物，整方块）——
 		LangEntrySupport.addBlockAndItem(builder, BHR_ReinforcedPlatform.BHR_REINFORCED_PLATFORM, "加固平台");
 		// —— 简易篝火（带燃料的制作台；标题自 2026-12 起也带等级）——
@@ -244,6 +268,16 @@ public final class BHR_LangEntries {
 		LangEntrySupport.addBlockAndItem(builder, BHR_GemEmerald.BHR_GEM_EMERALD, "祖母绿");
 		LangEntrySupport.addBlockAndItem(builder, BHR_GemRuby.BHR_GEM_RUBY, "红刚玉");
 		LangEntrySupport.addBlockAndItem(builder, BHR_GemDiamond.BHR_GEM_DIAMOND, "宝石钻石");
+		// —— 宝石祝福晶体（2026-12）：五颗，在铁砧里给工具 / 盔甲附加对应祝福 ——
+		builder.add(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.AMETHYST), "紫锂辉祝福晶体");
+		builder.add(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.SAPPHIRE), "蓝宝石祝福晶体");
+		builder.add(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.EMERALD), "祖母绿祝福晶体");
+		builder.add(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.RUBY), "红刚玉祝福晶体");
+		builder.add(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.DIAMOND), "宝石钻石祝福晶体");
+		// 晶体的描述栏（两行）：第一行说明增量，第二行列附魔名。
+		// 附魔名本身来自注册表（Enchantment 的 description 组件），所以这里只有格式与分隔符。
+		builder.add(BHR_GemBlessingCrystal.TOOLTIP_BONUS_KEY, "以下附魔视为等级 +%s：");
+		builder.add(BHR_GemBlessingCrystal.TOOLTIP_SEPARATOR_KEY, "、");
 		// —— 食物 ——
 		// 顺序 = wiki 物品栏页「包含物品」的食物顺序（樱桃…石灰酸橙），其后是本批其余 4 件。
 		builder.add(BHR_Cherry.BHR_CHERRY, "樱桃");
@@ -256,12 +290,15 @@ public final class BHR_LangEntries {
 		builder.add(BHR_MapleSeed.BHR_MAPLE_SEED, "枫实");
 		builder.add(BHR_PricklyPear.BHR_PRICKLY_PEAR, "梨果仙人掌");
 		builder.add(BHR_Worm.BHR_WORM, "愚人蠕虫");
-		// —— 宝石祝福（组件 tooltip + 测试棒播报） ——
-		builder.add(BHR_GemBlessTest.BHR_GEM_BLESS_TEST, "宝石祝福测试棒");
 		// —— 方块愚者徽标（物品栏标签图标 + 切换器愚者格图标）——
 		builder.add(BHR_BlockHeadsIcon.BHR_BLOCKHEADS_ICON, "方块愚者徽标");
 		// —— 时间水晶（制作台加速消耗品）——
 		builder.add(BHR_TimeCrystal.BHR_TIME_CRYSTAL, "时间水晶");
+		// —— 传送门底座的配方材料（2026-12）：皮毛 + 三枚硬币 ——
+		builder.add(BHR_Fur.BHR_FUR, "皮毛");
+		builder.add(BHR_Coin.BHR_COPPER_COIN, "铜币");
+		builder.add(BHR_Coin.BHR_GOLD_COIN, "金币");
+		builder.add(BHR_Coin.BHR_PLATINUM_COIN, "铂币");
 		// —— 余烬（一次性点火消耗品；不是燃料，见 BHR_Ember 类注释）——
 		builder.add(BHR_Ember.BHR_EMBER, "余烬");
 		// —— 篝火线（2026-11）：配方材料与食物 ——
@@ -312,10 +349,6 @@ public final class BHR_LangEntries {
 		builder.add(BHR_GemBlessing.Gem.EMERALD.tooltipKey(), "宝石祝福：祖母绿");
 		builder.add(BHR_GemBlessing.Gem.RUBY.tooltipKey(), "宝石祝福：红刚玉");
 		builder.add(BHR_GemBlessing.Gem.DIAMOND.tooltipKey(), "宝石祝福：宝石钻石");
-		builder.add("message.richards-whimsy-mod.gem_bless_test.no_target", "把要测试的物品放到副手");
-		builder.add("message.richards-whimsy-mod.gem_bless_test.added", "已加上%s（当前：%s）");
-		builder.add("message.richards-whimsy-mod.gem_bless_test.full", "五种宝石祝福已齐（当前：%s）");
-		builder.add("message.richards-whimsy-mod.gem_bless_test.cleared", "已清除宝石祝福");
 	}
 
 	/** 英文条目（与 {@link #zh} 同一批键）。 */
@@ -386,6 +419,7 @@ public final class BHR_LangEntries {
 		LangEntrySupport.addBlockAndItem(builder, BHR_TreeSignFruit.BHR_FRUIT_SIGN, "Fruit Wood Sign");
 		builder.add(BHR_TreeSignFruit.BHR_FRUIT_WALL_SIGN, "Fruit Wood Wall Sign");
 		LangEntrySupport.addBlockAndItem(builder, BHR_WoodenBed.BHR_WOODEN_BED, "Wooden Bed");
+		LangEntrySupport.addBlockAndItem(builder, BHR_GoldenBed.BHR_GOLDEN_BED, "Golden Bed");
 		LangEntrySupport.addBlockAndItem(builder, BHR_TreeLeavesPine.BHR_PINE_LEAVES, "Pine Leaves");
 		// —— 物品：松果 ——
 		builder.add(BHR_PineCone.BHR_PINE_CONE, "Pine Cone");
@@ -407,6 +441,19 @@ public final class BHR_LangEntries {
 		// —— Tool Bench ——
 		LangEntrySupport.addBlockAndItem(builder, BHR_ToolBench.BHR_TOOL_BENCH, "Tool Bench");
 		builder.add(BHR_ToolBench.SPEC.titleKey(), "Tool Bench - Level %s");
+		// —— 传送门（Portal，2026-12）：6 级工作面，3 格高 ——
+		LangEntrySupport.addBlockAndItem(builder, BHR_PortalBase.BHR_PORTAL_BASE, "Portal Base");
+		builder.add(BHR_PortalBase.SPEC.titleKey(), "Portal Base - Level %s");
+		builder.add(BHR_Portal.BHR_PORTAL, "Portal");
+		// —— 交易传送门（2026-12）——
+		LangEntrySupport.addBlockAndItem(builder, BHR_TradePortalBase.BHR_TRADE_PORTAL_BASE, "Trade Portal");
+		// 六个档位名与宝石一致（见下方「宝石」一节的英文名）；本轮不显示，留给传送界面
+		builder.add("bhr.portal.tier.1", "Initial");
+		builder.add("bhr.portal.tier.2", "Kunzite");
+		builder.add("bhr.portal.tier.3", "Sapphire");
+		builder.add("bhr.portal.tier.4", "Canutillos");
+		builder.add("bhr.portal.tier.5", "Ruby");
+		builder.add("bhr.portal.tier.6", "'Adamant'");
 		// —— 加固平台（Reinforced Platform）——
 		LangEntrySupport.addBlockAndItem(builder, BHR_ReinforcedPlatform.BHR_REINFORCED_PLATFORM, "Reinforced Platform");
 		// —— 简易篝火（Simple Campfire）——
@@ -423,6 +470,16 @@ public final class BHR_LangEntries {
 		LangEntrySupport.addBlockAndItem(builder, BHR_GemEmerald.BHR_GEM_EMERALD, "Canutillos");
 		LangEntrySupport.addBlockAndItem(builder, BHR_GemRuby.BHR_GEM_RUBY, "Ruby");
 		LangEntrySupport.addBlockAndItem(builder, BHR_GemDiamond.BHR_GEM_DIAMOND, "'Adamant'");
+		// —— 宝石祝福晶体（Gem Blessing Crystal，2026-12）——
+		builder.add(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.AMETHYST), "Kunzite Blessing Crystal");
+		builder.add(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.SAPPHIRE), "Sapphire Blessing Crystal");
+		builder.add(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.EMERALD), "Canutillos Blessing Crystal");
+		builder.add(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.RUBY), "Ruby Blessing Crystal");
+		builder.add(BHR_GemBlessingCrystal.of(BHR_GemBlessing.Gem.DIAMOND), "'Adamant' Blessing Crystal");
+		// 晶体描述栏（两行）：增量说明 + 附魔名列表（附魔名来自注册表）
+		builder.add(BHR_GemBlessingCrystal.TOOLTIP_BONUS_KEY,
+				"These enchantments count as level +%s when applied:");
+		builder.add(BHR_GemBlessingCrystal.TOOLTIP_SEPARATOR_KEY, ", ");
 		// —— 食物 ——
 		// 英文名优先抄旧语言文件（1.20.4 那版）：cherry / coconut / coffee_cherry / mango /
 		// orange / maple_seed / prickly_pear / lime 八条都还在里面，逐条照抄；
@@ -437,13 +494,15 @@ public final class BHR_LangEntries {
 		builder.add(BHR_MapleSeed.BHR_MAPLE_SEED, "Maple Seed");
 		builder.add(BHR_PricklyPear.BHR_PRICKLY_PEAR, "Prickly Pear");
 		builder.add(BHR_Worm.BHR_WORM, "Fool's Worm");
-		// —— 宝石祝福（组件 tooltip + 测试棒播报） ——
-		// 宝石英文名沿用旧语言文件的 Blockheads 命名（Kunzite / Canutillos / Adamant），与方块那几条一致。
-		builder.add(BHR_GemBlessTest.BHR_GEM_BLESS_TEST, "Gem Blessing Test Rod");
 		// —— 方块愚者徽标 ——
 		builder.add(BHR_BlockHeadsIcon.BHR_BLOCKHEADS_ICON, "Blockheads Emblem");
 		// —— 时间水晶 ——
 		builder.add(BHR_TimeCrystal.BHR_TIME_CRYSTAL, "Time Crystal");
+		// —— 传送门底座材料（2026-12）——
+		builder.add(BHR_Fur.BHR_FUR, "Fur");
+		builder.add(BHR_Coin.BHR_COPPER_COIN, "Copper Coin");
+		builder.add(BHR_Coin.BHR_GOLD_COIN, "Gold Coin");
+		builder.add(BHR_Coin.BHR_PLATINUM_COIN, "Platinum Coin");
 		// —— 余烬（一次性点火消耗品；不是燃料）——
 		builder.add(BHR_Ember.BHR_EMBER, "Ember");
 		// —— 篝火线（2026-11）——
@@ -494,10 +553,6 @@ public final class BHR_LangEntries {
 		builder.add(BHR_GemBlessing.Gem.EMERALD.tooltipKey(), "Gem Blessing: Canutillos");
 		builder.add(BHR_GemBlessing.Gem.RUBY.tooltipKey(), "Gem Blessing: Ruby");
 		builder.add(BHR_GemBlessing.Gem.DIAMOND.tooltipKey(), "Gem Blessing: Adamant");
-		builder.add("message.richards-whimsy-mod.gem_bless_test.no_target", "Put the item to test in your off hand");
-		builder.add("message.richards-whimsy-mod.gem_bless_test.added", "Blessing added: %s (now: %s)");
-		builder.add("message.richards-whimsy-mod.gem_bless_test.full", "All five blessings are present (now: %s)");
-		builder.add("message.richards-whimsy-mod.gem_bless_test.cleared", "Gem blessings cleared");
 	}
 }
 

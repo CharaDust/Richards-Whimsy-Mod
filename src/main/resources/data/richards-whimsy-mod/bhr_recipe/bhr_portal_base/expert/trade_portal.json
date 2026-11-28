@@ -1,0 +1,24 @@
+{
+  "workbench": "bhr_portal_base",
+  "expert": true,
+  "level": 6,
+  "time": 10,
+  "ingredients": [
+    {
+      "item": "richards-whimsy-mod:bhr_portal_base",
+      "count": 1
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_gold_coin",
+      "count": 100
+    },
+    {
+      "item": "richards-whimsy-mod:bhr_time_crystal",
+      "count": 50
+    }
+  ],
+  "result": {
+    "item": "richards-whimsy-mod:bhr_trade_portal_base",
+    "count": 1
+  }
+}

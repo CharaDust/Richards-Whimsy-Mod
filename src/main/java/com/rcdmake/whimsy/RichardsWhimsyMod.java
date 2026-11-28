@@ -4,6 +4,9 @@ import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_BeachSand;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_Campfire;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_Compost;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_FeederChest;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_Portal;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_PortalBase;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TradePortalBase;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ToolBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodworkBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ReinforcedPlatform;
@@ -42,6 +45,7 @@ import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TreeSlabFruit;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TreeStairsFruit;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TreeTrapdoorFruit;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WorkBench;
+import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_GoldenBed;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodenBed;
 import com.rcdmake.whimsy.block.ClassDEV.DEV_BlocksOther;
 import com.rcdmake.whimsy.block.ClassDEV.DEV_GhostBlock;
@@ -71,7 +75,7 @@ import com.rcdmake.whimsy.block.ClassWhimsyIdea.WI_StaticLiquidWater;
 import com.rcdmake.whimsy.block.ClassWhimsyIdea.WI_SugarBlock;
 import com.rcdmake.whimsy.component.ClassBlockHeadsRebon.BHR_GemBlessing;
 import com.rcdmake.whimsy.component.ClassBlockHeadsRebon.BHR_GemBlessingBonus;
-import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GemBlessTest;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_GemBlessingCrystal;
 import com.rcdmake.whimsy.item.ClassDEV.DEV_ItemsOther;
 import com.rcdmake.whimsy.item.ClassDEV.DEV_HardcoreSwitcher;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BlockHeadsIcon;
@@ -97,6 +101,8 @@ import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Orange;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_PineCone;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_PricklyPear;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_TimeCrystal;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Fur;
+import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Coin;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Worm;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_BronzeIngot;
 import com.rcdmake.whimsy.item.ClassBlockHeadsRebon.BHR_Linen;
@@ -268,6 +274,9 @@ public class RichardsWhimsyMod implements ModInitializer {
 		// 差异只在愚者模式的睡觉档位（方块标签 richards-whimsy-mod:fool_bed_wooden → BHR_BedTier.WOODEN）。
 		// 它自带自定义模型（床头 / 床脚），blockstate 与物品复合模型都不由 datagen 猜。
 		BHR_WoodenBed.OnInit();
+		// 金床（2026-12）：同一套床父类，最高档（GOLD）。数值全在 BHR_BedTier.GOLD，
+		// 靠方块标签 richards-whimsy-mod:fool_bed_gold 进档；本类与木床一样零业务覆写。
+		BHR_GoldenBed.OnInit();
 		BHR_Compost.OnInit();
 
 		// 制作台（2026-10 新增）：29 个等级的合成方块 + 它自己的方块实体。
@@ -291,6 +300,15 @@ public class RichardsWhimsyMod implements ModInitializer {
 		// 工具台（2026-12 新增）：7 级工作面，配方走 data/richards-whimsy-mod/bhr_recipe/bhr_toolbench/。
 		// 用法与其他工作面一致（等级 → 界面 / 掉落 / 图标）；内部注册方块 → 方块物品 → 实体类型 → 菜单。
 		BHR_ToolBench.OnInit();
+
+		// 传送门（2026-12 新增）：3 格高的工作面 —— 最底下一格是底座（6 级工作面），上面两格是门本体。
+		// 门（bhr_portal）没有任何依赖，先注册；底座要引用门的静态字段（放置/拆除/换等级），必须在其后。
+		// 门是「一个方块 + half 属性」的门式结构：3 个方块位置 = 2 个注册方块。
+		BHR_Portal.OnInit();
+		BHR_PortalBase.OnInit();
+		// 交易传送门底座（2026-12）：3 格高、6 级，但**不是工作面**（只继承 Block）。
+		// 机体与普通传送门共用 bhr_portal（靠 trade 状态换贴图），所以必须在 BHR_Portal 之后注册。
+		BHR_TradePortalBase.OnInit();
 
 		// 喂食箱子（2026-11 新增）：27 格容器，按熔炉规则面朝玩家放置。
 		// 它内部按「注册方块 → 方块物品 → 方块实体类型 → 实体加载事件」的顺序做，所以这里只要一条。
@@ -354,14 +372,19 @@ public class RichardsWhimsyMod implements ModInitializer {
 		BHR_Orange.OnInit();        // 橙子
 		BHR_PricklyPear.OnInit();   // 梨果仙人掌（旧语言文件里叫「赤果」）
 		BHR_Worm.OnInit();          // 愚人蠕虫（本批唯一 consume_seconds = 2.6）
-		// 宝石祝福测试棒：右键给副手物品加一种祝福、潜行右键清空（开发期验证 BHR_GemBlessing 用）
-		BHR_GemBlessTest.OnInit();
+		// 宝石祝福晶体（2026-12）：五颗，唯一用途是在铁砧里给装备附加对应祝福。
+		// 必须晚于 BHR_GemBlessing.OnInit()（组件在更早的组件阶段就注册了）。
+		BHR_GemBlessingCrystal.OnInit();
 		// 方块愚者徽标：本身没有玩法功能，但两处要用它 ——
 		// ① 方块愚者物品栏的标签图标；② F3+F4 切换器里「愚者模式」那一格的图标
 		// （切换器图标是 ItemStack，所以必须有一件真实物品，见 BHR_FoolGameModeIconMixin）。
 		BHR_BlockHeadsIcon.OnInit();
-		// 时间水晶（制作台的加速消耗品，最大堆叠 99）
+		// 时间水晶（制作台的加速消耗品，最大堆叠 999 —— 上界由 BHR_StackSizeLimitMixin 放宽）
 		BHR_TimeCrystal.OnInit();
+		// 传送门底座的配方材料（2026-12）：皮毛 + 三枚硬币。
+		// 三者都必须早于 BHR_FoolRecipes.OnInit()（配方按 id 查物品，晚了那几条会被跳过）。
+		BHR_Fur.OnInit();
+		BHR_Coin.OnInit();
 		// 余烬（2026-11 新增）：烈焰弹式的一次性点火消耗品 —— 手持右键点火（点亮营火/蜡烛，
 		// 或在点击面外侧生成火方块），成功即扣 1 个；差别只在发射器：不发射射弹，直接投出物品。
 		// 点火语义全部继承自 FireChargeItem，本类只多登记了一条「发射器直接投出」的行为。

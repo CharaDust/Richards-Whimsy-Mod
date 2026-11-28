@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "tier=1": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_base_1"
+    },
+    "tier=2": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_base_2"
+    },
+    "tier=3": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_base_3"
+    },
+    "tier=4": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_base_4"
+    },
+    "tier=5": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_base_5"
+    },
+    "tier=6": {
+      "model": "richards-whimsy-mod:block/bhr_trade_portal_base_6"
+    }
+  }
+}

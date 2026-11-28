@@ -1,0 +1,55 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "richards-whimsy-mod:workbench_level",
+    "cases": [
+      {
+        "when": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:item/bhr_portal_base_1"
+        }
+      },
+      {
+        "when": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:item/bhr_portal_base_2"
+        }
+      },
+      {
+        "when": 3,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:item/bhr_portal_base_3"
+        }
+      },
+      {
+        "when": 4,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:item/bhr_portal_base_4"
+        }
+      },
+      {
+        "when": 5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:item/bhr_portal_base_5"
+        }
+      },
+      {
+        "when": 6,
+        "model": {
+          "type": "minecraft:model",
+          "model": "richards-whimsy-mod:item/bhr_portal_base_6"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "richards-whimsy-mod:item/bhr_portal_base_1"
+    }
+  }
+}

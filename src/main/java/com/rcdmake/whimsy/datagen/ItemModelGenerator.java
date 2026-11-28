@@ -114,7 +114,12 @@ public final class ItemModelGenerator {
 			Map.entry("bhr_fruit_fence", "block/bhr_fruit_fence_inventory"),
 			// 活板门：原版 items/oak_trapdoor.json 指向 block/oak_trapdoor_bottom（三套朝向模型之一），
 			// 也没有 block/bhr_fruit_trapdoor.json。
-			Map.entry("bhr_fruit_trapdoor", "block/bhr_fruit_trapdoor_bottom"));
+			Map.entry("bhr_fruit_trapdoor", "block/bhr_fruit_trapdoor_bottom"),
+			// 交易传送门底座（2026-12）：需求是「物品栏里显示为一个平图物品，而不是方块」，
+			// 而方块物品的默认规则一律指向 block/<id>（这里连 block/bhr_trade_portal_base 都不存在，
+			// 等级模型是 _1~_6），所以必须进例外表指到 item/ 下的平图。
+			// 六档共用同一张图标（美术只给了一张 trade_portal_base.png）。
+			Map.entry("bhr_trade_portal_base", "item/bhr_trade_portal_base"));
 
 	/**
 	 * <b>长矛的双模型表</b>：物品 id → GUI 模型路径（本模组命名空间内）。
@@ -183,7 +188,11 @@ public final class ItemModelGenerator {
 			// 木床（2026-11）：床头 + 床脚，两半拼一张床（原版 white_bed 同构）
 			"bhr_wooden_bed", List.of(
 					new CompositePart("block/bhr_wooden_bed_head", 0.0F),
-					new CompositePart("block/bhr_wooden_bed_foot", 1.0F)));
+					new CompositePart("block/bhr_wooden_bed_foot", 1.0F)),
+			// 金床（2026-12）：同上，只是换成金色那两半
+			"bhr_golden_bed", List.of(
+					new CompositePart("block/bhr_golden_bed_head", 0.0F),
+					new CompositePart("block/bhr_golden_bed_foot", 1.0F)));
 
 	/**
 	 * 复合模型的一个拼装件。
@@ -219,7 +228,10 @@ public final class ItemModelGenerator {
 			// 工具台：7 个等级，模型是 block/bhr_toolbench_1 ~ _7（每个等级独立侧面 + 顶底贴图）
 			"bhr_toolbench", new ComponentSelectSpec("workbench_level", "block/bhr_toolbench_", 1, 7),
 			// 简易篝火：2 个等级，物品图标是手绘平图 item/bhr_campfire_1 / _2
-			"bhr_campfire", new ComponentSelectSpec("workbench_level", "item/bhr_campfire_", 1, 2));
+			"bhr_campfire", new ComponentSelectSpec("workbench_level", "item/bhr_campfire_", 1, 2),
+			// 传送门底座（2026-12）：6 个等级，图标是**平图**（item/bhr/portal_base_N），
+			// 按需求「物品栏里显示为一个物品，而不是一个方块」——不再指向 3D 方块模型
+			"bhr_portal_base", new ComponentSelectSpec("workbench_level", "item/bhr_portal_base_", 1, 6));
 
 	/**
 	 * 「按组件值选模型」的规格。
