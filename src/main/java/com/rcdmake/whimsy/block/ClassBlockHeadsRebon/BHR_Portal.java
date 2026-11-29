@@ -2,11 +2,15 @@ package com.rcdmake.whimsy.block.ClassBlockHeadsRebon;
 
 import com.rcdmake.whimsy.ModRegister;
 import com.rcdmake.whimsy.misc.ClassBlockHeadsRebon.BHR_PortalTier;
+import com.rcdmake.whimsy.portal.BHR_PortalNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -26,6 +30,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -325,5 +330,41 @@ public class BHR_Portal extends Block {
 	/** 「体积内是空气」的判据：只认原版空气与洞穴空气（与需求一致）。 */
 	public static boolean isAir(BlockState state) {
 		return state.is(Blocks.AIR) || state.is(Blocks.CAVE_AIR);
+	}
+
+	/**
+	 * 右键门 → 打开传送界面（选目标 + 付费 + 传送）。
+	 *
+	 * <h2>为什么门负责开界面，而不是底座</h2>
+	 * <p>底座已经是「工作面」（右键开合成界面），两者的交互不能共用一个入口。
+	 * 需求也是「点击 {@code trade=false} 的传送门进入传送 GUI」，落点就是门本体。
+	 *
+	 * <h2>三种门的行为</h2>
+	 * <ul>
+	 *   <li>{@code trade=true}（交易传送门机体）：<b>不开</b>传送界面 —— 它属于另一套玩法；</li>
+	 *   <li>普通门：开界面，并顺手把底座登记进索引；</li>
+	 *   <li>临时门（{@code temporary=true}）：开界面，但<b>只作出发站</b> —— 它从不进索引，
+	 *       所以任何人的目标列表里都不会出现它（需求 R4：只能传出去，不能传过来）。</li>
+	 * </ul>
+	 */
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+			BlockHitResult hitResult) {
+		if (state.getValue(TRADE)) {
+			return InteractionResult.PASS;
+		}
+		if (level.isClientSide()) {
+			return InteractionResult.SUCCESS;
+		}
+		if (!(player instanceof ServerPlayer serverPlayer) || !(level instanceof ServerLevel serverLevel)) {
+			return InteractionResult.PASS;
+		}
+		boolean temporary = state.getValue(TEMPORARY);
+		BlockPos lowerPos = state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos : pos.below();
+		BlockPos basePos = lowerPos.below();
+		// 等级透传给界面：目标列表要按等级上色，而等级来自方块状态，只能由这里读出来
+		BHR_PortalNetworking.open(serverPlayer, serverLevel, lowerPos, basePos, temporary,
+				state.getValue(TIER));
+		return InteractionResult.SUCCESS;
 	}
 }

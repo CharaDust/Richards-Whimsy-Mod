@@ -89,6 +89,16 @@ public class RichardsWhimsyModClient implements ClientModInitializer {
 				com.rcdmake.whimsy.surface.FoolCraftingMenu.type(),
 				com.rcdmake.whimsy.client.surface.FoolCraftingScreen::new);
 
+		// 传送界面（2026-12）：无槽位列表界面，价格全部来自服务端下发的 ListPayload
+		net.minecraft.client.gui.screens.MenuScreens.register(
+				com.rcdmake.whimsy.portal.BHR_PortalMenu.type(),
+				com.rcdmake.whimsy.client.portal.BHR_PortalScreen::new);
+
+		// 传送目标列表（服务端 → 客户端）：先塞进客户端缓存，界面自己按版本号重建
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
+				com.rcdmake.whimsy.portal.BHR_PortalPayloads.ListPayload.TYPE,
+				(payload, context) -> com.rcdmake.whimsy.client.portal.BHR_PortalClientData.accept(payload));
+
 		// 原版配方投影（服务端 → 客户端）：收到就注入配方表，界面下次打开即可看到。
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
 				com.rcdmake.whimsy.surface.SurfaceRecipesPayload.TYPE,

@@ -3,6 +3,7 @@ package com.rcdmake.whimsy.block.ClassBlockHeadsRebon;
 import com.rcdmake.whimsy.ModRegister;
 import com.rcdmake.whimsy.component.ClassBlockHeadsRebon.BHR_WorkBenchLevel;
 import com.rcdmake.whimsy.misc.ClassBlockHeadsRebon.BHR_PortalTier;
+import com.rcdmake.whimsy.portal.BHR_PortalNetwork;
 import com.rcdmake.whimsy.surface.WorkingSurfaceBlock;
 import com.rcdmake.whimsy.surface.WorkingSurfaceEntity;
 import com.rcdmake.whimsy.surface.WorkingSurfaceMenu;
@@ -10,6 +11,7 @@ import com.rcdmake.whimsy.surface.WorkingSurfaceSpec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -28,6 +30,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.List;
 
@@ -161,6 +164,11 @@ public class BHR_PortalBase extends WorkingSurfaceBlock implements BHR_PortalHos
 			return;
 		}
 		BHR_Portal.placePair(level, pos.above(), state.getValue(LEVEL), false, false);
+		// 登记进全服传送索引（放置是「新终点出现」的唯一入口之一，另一条是下面 tick 里的自愈）
+		if (level instanceof ServerLevel serverLevel && serverLevel.getServer() != null) {
+			BHR_PortalNetwork.get(serverLevel.getServer())
+					.register(serverLevel.dimension(), pos, state.getValue(LEVEL));
+		}
 	}
 
 	/**
@@ -197,6 +205,10 @@ public class BHR_PortalBase extends WorkingSurfaceBlock implements BHR_PortalHos
 	/** 拆底座：上方两片门跟着消失（静默拆，不回调门的钩子，所以不会反向再拆底座）。 */
 	@Override
 	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+		// 先注销索引：这条路径同时覆盖「玩家拆」与「爆炸/指令/活塞拆」
+		if (level.getServer() != null) {
+			BHR_PortalNetwork.get(level.getServer()).unregister(level.dimension(), pos);
+		}
 		BHR_Portal.removePairSilently(level, pos.above());
 	}
 
@@ -235,15 +247,50 @@ public class BHR_PortalBase extends WorkingSurfaceBlock implements BHR_PortalHos
 			return;
 		}
 		BHR_Portal.placePair(level, lowerPos, state.getValue(LEVEL), false, false);
+		// 自愈后重新登记：register 是幂等的，同一坐标复用原 UUID —— 玩家起的名字不会丢
+		if (level.getServer() != null) {
+			BHR_PortalNetwork.get(level.getServer())
+					.register(level.dimension(), pos, state.getValue(LEVEL));
+		}
 	}
 
 	/**
-	 * 等级变化钩子（由 {@code WorkingSurfaceEntity} 在升级结算后调用）：门跟着换等级。
+	 * 等级变化钩子（由 {@code WorkingSurfaceEntity} 在升级结算后调用）：门跟着换等级，
+	 * 索引里的等级也一起刷新。
 	 *
 	 * <p>底座升级改的是 {@code level} 状态，门看不到这个状态，所以要显式刷一次。
+	 *
+	 * <p><b>这是索引里 {@code tier} 唯一的失效钩子</b>：界面的目标列表按等级上色，
+	 * 而目标可能在未加载的区块里、读不到方块状态，所以等级只能靠这里回写。
+	 * 将来若出现绕过本钩子的升级路径，必须同步补上回写（见 {@code BHR_PortalNode} 的说明）。
 	 */
 	@Override
 	public void onLevelChanged(Level level, BlockPos pos, int oldLevel, int newLevel) {
 		BHR_Portal.updateTier(level, pos.above(), newLevel);
+		if (level instanceof ServerLevel serverLevel && serverLevel.getServer() != null) {
+			BHR_PortalNetwork.get(serverLevel.getServer())
+					.register(serverLevel.dimension(), pos, newLevel);
+		}
+	}
+
+	/**
+	 * 右键底座：先<b>补登记</b>索引，再照常打开工作面界面。
+	 *
+	 * <h2>为什么要在这里补登记</h2>
+	 * <p>{@link #setPlacedBy} 只覆盖「玩家放下底座」。用 {@code /setblock}、结构生成、
+	 * 或旧存档里已有的底座都不会走那条路，索引里就没有它们 —— 玩家会遇到
+	 * 「明明有门却搜不到」。任何一次与底座的交互都顺手 upsert 一次，
+	 * 代价是一次 Map 查找，覆盖所有漏网场景。
+	 *
+	 * <p>幂等：已登记的位置直接返回既有节点（{@link BHR_PortalNetwork#register} 保 UUID）。
+	 */
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+			BlockHitResult hitResult) {
+		if (level instanceof ServerLevel serverLevel && serverLevel.getServer() != null) {
+			BHR_PortalNetwork.get(serverLevel.getServer())
+					.register(serverLevel.dimension(), pos, state.getValue(LEVEL));
+		}
+		return super.useWithoutItem(state, level, pos, player, hitResult);
 	}
 }

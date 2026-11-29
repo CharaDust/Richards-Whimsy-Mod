@@ -1,5 +1,6 @@
 package com.rcdmake.whimsy.misc.ClassBlockHeadsRebon;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
@@ -62,5 +63,26 @@ public final class BHR_PortalTier {
 	/** 对应的贴图 / 模型编号后缀（{@code 1~6}）。 */
 	public static int suffix(int tier) {
 		return clamp(tier);
+	}
+
+	/**
+	 * 等级对应的文字颜色 —— 传送界面里目标门名字的底色。
+	 *
+	 * <p>配色与宝石一致（见 {@code BHR_GemBlessing}）：初始档是白色，其余五档对应五颗宝石。
+	 * 用户给的是十六进制，正好等于原版 {@link ChatFormatting} 的常量：
+	 * {@code #ff55ff = LIGHT_PURPLE}、{@code #5555ff = BLUE}、{@code #55ff55 = GREEN}、
+	 * {@code #ff5555 = RED}、{@code #55ffff = AQUA}。
+	 *
+	 * @param tier 等级（会被夹到 1~6；越界值按最高档上色，不抛异常）
+	 */
+	public static ChatFormatting color(int tier) {
+		return switch (clamp(tier)) {
+			case 2 -> ChatFormatting.LIGHT_PURPLE;   // #ff55ff 紫锂辉
+			case 3 -> ChatFormatting.BLUE;           // #5555ff 蓝宝石
+			case 4 -> ChatFormatting.GREEN;          // #55ff55 祖母绿
+			case 5 -> ChatFormatting.RED;            // #ff5555 红刚玉
+			case 6 -> ChatFormatting.AQUA;           // #55ffff 宝石钻石
+			default -> ChatFormatting.WHITE;         // 1 = 初始/基础
+		};
 	}
 }

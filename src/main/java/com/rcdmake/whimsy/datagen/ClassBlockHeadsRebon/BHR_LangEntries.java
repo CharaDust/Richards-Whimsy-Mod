@@ -252,6 +252,24 @@ public final class BHR_LangEntries {
 		builder.add("bhr.portal.tier.4", "祖母绿");
 		builder.add("bhr.portal.tier.5", "红刚玉");
 		builder.add("bhr.portal.tier.6", "宝石钻石");
+
+		// —— 传送界面（2026-12）——
+		// 这些键由 portal 包里的界面/结果枚举直接引用，改名时必须两边一起改
+		builder.add("gui.bhr.portal.tooltip", "维度：%s\n距离：%s 格\n花费：%s 颗时间水晶");
+		builder.add("gui.bhr.portal.same_dimension", "本维度");
+		builder.add("gui.bhr.portal.temporary", "临时");
+		builder.add("gui.bhr.portal.empty", "还没有其它传送门可以作为终点");
+		builder.add("gui.bhr.portal.prev", "◀ %s/%s");
+		builder.add("gui.bhr.portal.next", "%s/%s ▶");
+		builder.add("gui.bhr.portal.rename", "本门名称");
+		builder.add("gui.bhr.portal.save", "保存");
+		builder.add("gui.bhr.portal.renamed", "已重命名");
+		builder.add("gui.bhr.portal.result.ok", "传送完成");
+		builder.add("gui.bhr.portal.result.not_enough", "时间水晶不足");
+		builder.add("gui.bhr.portal.result.target_gone", "目标传送门已不存在");
+		builder.add("gui.bhr.portal.result.no_room", "目标传送门的位置被堵住了");
+		builder.add("gui.bhr.portal.result.dimension_unavailable", "目标维度不可用");
+		builder.add("gui.bhr.portal.result.same_portal", "不能传送到同一扇门");
 		// —— 加固平台（木工台产物，整方块）——
 		LangEntrySupport.addBlockAndItem(builder, BHR_ReinforcedPlatform.BHR_REINFORCED_PLATFORM, "加固平台");
 		// —— 简易篝火（带燃料的制作台；标题自 2026-12 起也带等级）——
@@ -454,6 +472,23 @@ public final class BHR_LangEntries {
 		builder.add("bhr.portal.tier.4", "Canutillos");
 		builder.add("bhr.portal.tier.5", "Ruby");
 		builder.add("bhr.portal.tier.6", "'Adamant'");
+
+		// —— Portal UI (2026-12) ——
+		builder.add("gui.bhr.portal.tooltip", "Dimension: %s\nDistance: %s blocks\nCost: %s Time Crystals");
+		builder.add("gui.bhr.portal.same_dimension", "this dimension");
+		builder.add("gui.bhr.portal.temporary", "Temporary");
+		builder.add("gui.bhr.portal.empty", "No other portal is available as a destination yet");
+		builder.add("gui.bhr.portal.prev", "◀ %s/%s");
+		builder.add("gui.bhr.portal.next", "%s/%s ▶");
+		builder.add("gui.bhr.portal.rename", "This portal's name");
+		builder.add("gui.bhr.portal.save", "Save");
+		builder.add("gui.bhr.portal.renamed", "Renamed");
+		builder.add("gui.bhr.portal.result.ok", "Teleported");
+		builder.add("gui.bhr.portal.result.not_enough", "Not enough Time Crystals");
+		builder.add("gui.bhr.portal.result.target_gone", "That portal no longer exists");
+		builder.add("gui.bhr.portal.result.no_room", "The destination portal is blocked");
+		builder.add("gui.bhr.portal.result.dimension_unavailable", "Destination dimension unavailable");
+		builder.add("gui.bhr.portal.result.same_portal", "Cannot teleport to the same portal");
 		// —— 加固平台（Reinforced Platform）——
 		LangEntrySupport.addBlockAndItem(builder, BHR_ReinforcedPlatform.BHR_REINFORCED_PLATFORM, "Reinforced Platform");
 		// —— 简易篝火（Simple Campfire）——

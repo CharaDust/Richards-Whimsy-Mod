@@ -9,6 +9,9 @@ import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_PortalBase;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_TradePortalBase;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ToolBench;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_WoodworkBench;
+import com.rcdmake.whimsy.command.BHR_PortalCommand;
+import com.rcdmake.whimsy.portal.BHR_PortalMenu;
+import com.rcdmake.whimsy.portal.BHR_PortalNetworking;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_ReinforcedPlatform;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_GemAmethyst;
 import com.rcdmake.whimsy.block.ClassBlockHeadsRebon.BHR_GemDiamond;
@@ -309,6 +312,15 @@ public class RichardsWhimsyMod implements ModInitializer {
 		// 交易传送门底座（2026-12）：3 格高、6 级，但**不是工作面**（只继承 Block）。
 		// 机体与普通传送门共用 bhr_portal（靠 trade 状态换贴图），所以必须在 BHR_Portal 之后注册。
 		BHR_TradePortalBase.OnInit();
+
+		// 传送网络自测命令（2026-12）：/whimsy portal list / cost / selftest / tp
+		// 索引本身是 SavedData，不需要注册；命令只是它的人工观测窗口。
+		BHR_PortalCommand.OnInit();
+
+		// 传送子系统（2026-12）：菜单类型 + 三个网络包。
+		// 顺序要求：菜单类型必须先于客户端 MenuScreens.register（客户端入口在 RichardsWhimsyModClient）。
+		BHR_PortalMenu.OnInit();
+		BHR_PortalNetworking.OnInit();
 
 		// 喂食箱子（2026-11 新增）：27 格容器，按熔炉规则面朝玩家放置。
 		// 它内部按「注册方块 → 方块物品 → 方块实体类型 → 实体加载事件」的顺序做，所以这里只要一条。
